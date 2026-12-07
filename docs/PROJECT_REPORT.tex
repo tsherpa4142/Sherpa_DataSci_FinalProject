@@ -10,87 +10,183 @@
 \IEEEauthorblockA{DATASCI 507, University of Michigan\\Ann Arbor, Michigan, USA}}
 \maketitle
 \begin{abstract}
-A Python pipeline used the pretrained SAM~3 model to trace roofs from aerial imagery across Ann Arbor, Michigan. The scan completed all 365 grid cells and left 21,644 polygons eligible for export. Of 27,587 Microsoft reference polygons, 18,636 (67.6\%) shared area with a project polygon and 12,371 (44.8\%) reached an intersection over union of at least 0.50. Only 4 of 1,030 reference polygons smaller than 50~m$^2$ met that threshold. The comparison locates disagreements between the two inventories. Estimating detection accuracy requires an independent set of reference outlines.
+A building map needs both a location and an outline for each roof. This project used Python and the pretrained SAM~3 checkpoint from Hugging Face to extract roof outlines from aerial imagery across Ann Arbor, Michigan. The pipeline prompted the model for building instances, turned masks into geographic polygons and stored the results in PostGIS. On November 23, 2026, the scan completed all 365 cells of a 500-m grid covering 75.83~km$^2$ inside the city boundary. The snapshot contained 21,644 exportable polygons and 81 rejected detections. The median exportable polygon covered 267.45~m$^2$. A map and two charts show where the polygons were retained, how the scan progressed and how the output varied by size. The results establish citywide processing coverage and describe the resulting inventory. Independent roof labels would be needed to measure how many buildings were detected and how accurately their outlines were drawn.
 \end{abstract}
 \begin{IEEEkeywords}
-building footprints, aerial imagery, instance segmentation, geographic information systems
+building footprints, aerial imagery, instance segmentation, SAM 3, geographic information systems
 \end{IEEEkeywords}
 
 \section{Introduction}
-Building counts alone cannot show whether two maps mark the same roofs. A detached garage may appear in one inventory only, while both inventories may trace the same house with different outlines. This project asks how often roofs traced from aerial imagery in Ann Arbor overlap Microsoft's existing footprints and how that agreement changes with footprint size. The outlines follow visible roofs, which can extend beyond the walls.
+Zoom in on an aerial image of Ann Arbor and a house, detached garage and tree canopy can all fit within the same small window. Drawing a useful building layer means deciding which shapes are roofs and tracing their boundaries closely enough to use in a geographic information system (GIS). A point can mark a possible building location. A polygon also gives a reviewer an outline to check, an area to measure and a way to distinguish two buildings on a single lot.
 
-\subsection{Related work}
-Microsoft distributes building polygons extracted from aerial imagery, with state-level files that permit comparison at city scale~\cite{microsoft}. Heris \emph{et al.} converted an earlier U.S. footprint release into 30-m raster summaries. In comparisons with local records for Denver, Los Angeles County and New York City, they found that the source polygons often missed small buildings~\cite{heris}. Raster counts are useful for regional analysis, but two outlines can fall in the same raster cell without sharing much area. This study therefore compares individual polygons and reports results by footprint size.
+The objective was to turn aerial imagery over the municipal boundary into an exportable layer of candidate footprints and document the scan's output. The project asked three questions. Could the pipeline finish the entire city grid? How many polygons survived the geometry and review steps? How did the number of outlines and their sizes vary? The study traces the roof visible from above. Eaves can extend past the walls, and displacement of the roof in the imagery can introduce a further difference from a surveyed footprint.
 
-PolyWorld predicts building corners and uses a graph network to decide which corners form a polygon~\cite{zorzi}. The original Segment Anything Model (SAM) returns masks from prompts such as a point or a box~\cite{kirillov}. In overhead imagery, Ren \emph{et al.} found that results depended on the prompt and the type of object being segmented~\cite{ren}. For a citywide scan, supplying a point or box for each roof would require knowing its location beforehand.
+A citywide scan also creates an accounting problem. A completed crop can contain many roofs or none. A crop can extend outside the city, and neighboring crops can contain parts of the same building. The pipeline therefore tracks scan coverage separately from the outlines it writes. Both counts come from the same database snapshot and describe different parts of the result.
 
-SAM~3 can find multiple instances from one short text prompt~\cite{carion}. That capability allows the scanner to search a crop for roof-like objects without a list of building locations. The analysis checks how often the outlines share any area and how often they meet a stricter overlap threshold.
+\section{Related Work}
+\subsection{Building extraction and polygon boundaries}
+Maggiori \emph{et al.} designed the Inria aerial-image labeling benchmark with different cities for training and testing, so models had to generalize to urban scenes they had never seen~\cite{maggiori}. A local project faces a related problem when roof materials, street layouts or tree cover change between neighborhoods. Performance on a few familiar blocks gives limited information about the rest of a city.
+
+PolyWorld takes a polygon-first approach. Zorzi \emph{et al.} detect potential building corners and use a graph network to connect them into outlines~\cite{zorzi}. This makes corners part of the prediction. The Ann Arbor pipeline predicts a raster mask and derives vertices afterward. That makes it possible to reuse a general segmentation model, with the final boundary also depending on image scale, mask processing and contour simplification.
+
+\subsection{Prompted segmentation in overhead imagery}
+Kirillov \emph{et al.} introduced the Segment Anything Model (SAM), which produces masks in response to prompts such as points and boxes~\cite{kirillov}. Ren \emph{et al.} tested that model on overhead imagery and reported that performance varied with the object class and the type and source of the prompt~\cite{ren}. A box can be useful when a building is already located. Scanning a city from scratch also requires finding the buildings that should receive prompts.
+
+Ji \emph{et al.} combined LiDAR and very-high-resolution imagery to build spatial prompts for SAM and extract footprints in residential complexes~\cite{ji}. Height information helps narrow down where to look. The Ann Arbor scan uses RGB imagery alone and cannot directly check a feature's height. Feng \emph{et al.} used parameter-efficient fine-tuning and a dual-branch design in BuildingSAM to adapt SAM for remote-sensing building extraction~\cite{feng}. Their approach illustrates a separate path that has both a training setup and a building extraction objective.
+
+SAM~3 accepts a short text phrase and returns masks for matching instances~\cite{carion}. A prompt such as \emph{building} can be applied to a whole crop without supplying roof locations. This project used that capability with frozen model weights. It configured the prompts, mask processing and geographic rules for the scan. A comparison against a locally fine-tuned checkpoint would require an annotated dataset and a separate experiment.
 
 \section{Method}
-\subsection{Study area and inputs}
-The study used the 2025 Census TIGER/Line boundary for Ann Arbor, Michigan (GEOID 2603000)~\cite{census}. The scanner requests georeferenced RGB crops from the USGS NAIP Plus imagery service~\cite{usgs}. It includes National Agriculture Imagery Program photographs and other high-resolution orthoimagery. The review map displays Esri World Imagery, which can have a different acquisition date. The Michigan polygons from Microsoft's U.S. Building Footprints v2 release were clipped to the Census boundary~\cite{microsoft}.
+\subsection{Study area, inputs and outputs}
+The study area follows the 2025 Census TIGER/Line place boundary for Ann Arbor, Michigan (GEOID 2603000)~\cite{census}. The scanner requests north-up RGB crops from the USGS NAIP Plus service, which combines National Agriculture Imagery Program imagery with other high-resolution orthoimagery~\cite{usgs}. Each crop has bounding coordinates and image dimensions. The archived records identify the model revision and scan times. The scan date refers to processing time because the input image bytes and acquisition dates were not archived for each tile.
 
-\subsection{From image crops to polygons}
-The Python worker loaded the pretrained \emph{facebook/sam3} checkpoint with Hugging Face Transformers~\cite{weights}. Detection records identify revision 3c879f39. For an RGB crop, the worker requests masks using four prompts (\emph{building}, \emph{roof}, \emph{warehouse} and \emph{structure}). It traces and simplifies each mask's outer contours with OpenCV, pools the polygons under one label and suppresses overlapping detections. The project used no local training labels.
-
-The scanner laid a 500-m grid over the city in UTM zone 17N (EPSG:32617). A 30-m margin around each crop supplied context across cell edges. A representative point assigned each roof to one cell, and the outline was clipped at the city boundary. This preserves roofs crossing internal grid lines. The local launcher defaults to a 768-pixel maximum side length, a score threshold of 0.18 and a mask threshold of 0.35. The database records the checkpoint but does not archive every setting or input tile.
-
-The pipeline filters by area, compactness and overlap, then stores the retained polygons in PostGIS in WGS~84. A city-grid scan assigns them the export status \emph{confirmed}. Reviewers can later reject, restore, merge or split polygons. Separate events record those changes.
-
-\subsection{Measuring agreement}
-The analysis compared intersecting polygons in UTM coordinates. For polygons $P$ and $Q$, intersection over union (IoU) is
+Given image $I$ and a text prompt $p$, the inference worker returns scored instance masks,
 \begin{equation}
- J(P,Q) = \frac{\operatorname{area}(P\cap Q)}
-                  {\operatorname{area}(P)+\operatorname{area}(Q)-\operatorname{area}(P\cap Q)}.
+\mathcal{D}(I,p) = \{(M_i,s_i)\}_{i=1}^{n_p}.
 \end{equation}
-Each polygon received its highest pairwise IoU, or zero if it shared no area with the other layer. The analysis counted polygons at two cutoffs, any positive area overlap and IoU of at least 0.50. Touching at an edge alone counted as zero. Each layer supplied its own denominator, and more than one polygon could share a counterpart. To examine size effects, the analysis repeated the counts for four groups defined by each Microsoft polygon's clipped area.
-
-\section{Results}
-\subsection{Scan coverage and review records}
-The scan finished on November 23, 2026, local time in Ann Arbor. All 365 grid cells recorded a completed pass. The database snapshot held 21,644 exportable polygons and 81 rejected detections. Its event history recorded 21,725 scan insertions, 32 explicit confirmations and 81 rejections~\cite{snapshot}. Reviewers can inspect a polygon without leaving a status event, so these records give a count of recorded decisions only.
+Each $M_i$ identifies pixels belonging to one candidate instance and $s_i$ is its postprocessing score. The four prompts were \emph{building}, \emph{roof}, \emph{warehouse} and \emph{structure}. The worker pools candidates under the building label. The output is a set of geographic polygon features, each with a scan record, model revision and review status. The Python worker loaded the \emph{facebook/sam3} checkpoint at revision 3c879f39 using Hugging Face Transformers and ran it in evaluation and inference mode~\cite{weights}. This run used no local roof labels to fit model parameters.
 
 \begin{table}[t]
-\caption{Agreement using each layer as the denominator}
-\label{tab:agreement}
+\caption{Settings exposed by the local scan launcher and pipeline}
+\label{tab:settings}
 \centering
-\begin{tabular}{lrrr}
+\begin{tabular}{ll}
 \hline
-Layer & Polygons & Any overlap & IoU $\geq$ 0.50 \\
+Setting & Default \\
 \hline
-Project   & 21,644 & 19,402 (89.6\%) & 12,380 (57.2\%) \\
-Microsoft & 27,587 & 18,636 (67.6\%) & 12,371 (44.8\%) \\
+Grid cell side & 500 m \\
+Crop padding on each side & 30 m \\
+Worker input, maximum side & 768 pixels \\
+Instance score threshold & 0.18 \\
+Mask threshold & 0.35 \\
+Image-space box suppression IoU & 0.60 \\
+Projected polygon area range & 5--24,000 m$^2$ \\
+Minimum projected compactness & 0.07 \\
 \hline
 \end{tabular}
 \end{table}
 
-\subsection{Where the inventories diverge}
-Of the exportable polygons, 89.6\% shared area with a Microsoft footprint (Table~\ref{tab:agreement}). Looking from the Microsoft side, 8,951 polygons had no project overlap. In the other direction, 2,242 project polygons had no Microsoft overlap. One roof can be traced as one polygon in one inventory and several in the other, so neither difference gives a missing-building count.
+\subsection{Model configuration and polygon tracing}
+Table~\ref{tab:settings} gives the checked-in launcher and pipeline defaults. The launcher resizes a crop for a single pass and uses separate cutoffs for instances and masks. The instance score determines which detections are considered. The mask threshold changes how much of each detection becomes foreground. A weakly scored roof can disappear at the first threshold, while a roof that passes it can still produce a small or broken mask. The database does not preserve a complete record of overrides for each cell.
+
+For a surviving mask, OpenCV closes gaps, dilates the binary mask and traces its outer contours. Contours below the worker's pixel-area cutoff are discarded. The contour is simplified before its vertices are mapped back to the source image. Tracing external contours can leave out interior openings such as courtyards. Pooling four prompts makes it possible for several prompts to find the same roof. To reduce duplicates, the worker suppresses overlapping boxes after pooling. It uses intersection over union (IoU), the area shared by two boxes divided by the area of their union.
+
+Resizing reduces the amount of image data sent through the model, but also changes how much detail the model receives. Two roof edges that occupy separate pixels in the source crop can become hard to separate in the resized image. A large roof usually occupies more pixels, although a near-full-frame detection can also be filtered. The archive does not contain per-prompt counts or discarded masks, so it cannot isolate how much each prompt or cutoff changed the output.
+
+\subsection{From image pixels to a city layer}
+The scanner uses UTM zone 17N (EPSG:32617) to build 500-m squares and keeps squares that intersect the municipal boundary. It adds a 30-m buffer for image requests so there is context on both sides of an internal grid edge. A representative point determines which cell can own a polygon. The city boundary then clips the geometry. By assigning ownership before clipping, the pipeline can retain a roof that extends across an internal grid line.
+
+The model returns image coordinates with the origin at the upper left. Given crop dimensions $W$ by $H$, a vertex $(x,y)$ maps to longitude $\lambda$ and latitude $\varphi$ as follows:
+\begin{align}
+\lambda &= \lambda_{W} + \tfrac{x}{W}(\lambda_{E}-\lambda_{W}),\\
+\varphi &= \varphi_{N} - \tfrac{y}{H}(\varphi_{N}-\varphi_{S}).
+\end{align}
+The subscripts denote geographic bounds. The minus sign accounts for image rows increasing downward. The mapping uses the reported image dimensions and the geographic extent of the crop. Polygons are stored in WGS~84 and projected to UTM for metric measurements.
+
+Before saving a polygon, the pipeline repairs geometry and screens it by size and shape. It measures compactness as $4\pi A/P^2$, where $A$ is polygon area and $P$ is perimeter. A shape with a large perimeter for its area has a lower score. Compactness can remove slivers, and some real roofs can also be narrow or irregular. A spatial index helps check nearby stored outlines. Cell ownership handles overlap between crops, while geometry checks can catch repeat detections whose representative points or outlines differ.
+
+\subsection{Scan tracking, review and analysis}
+The scanner claims a cell, requests imagery, runs inference and writes the retained shapes. The successful transaction records the output and completion timestamp together. This makes it possible to resume work after a failed request. It also keeps zero-output cells in the coverage analysis. Counting only polygon records would make those cells invisible.
+
+City-grid scans assign retained shapes the status \emph{confirmed} on insertion so they can be exported. A reviewer can reject an outline, record an explicit confirmation, or split or merge polygons. The event history logs these actions. The review map shows Esri World Imagery, which can differ in acquisition date from the imagery used to detect roofs. When a polygon and image disagree, acquisition date is one possible reason.
+
+A read-only SQL query produced the archived counts, areas and timestamps~\cite{snapshot}. The area calculation uses exportable polygons that have not been superseded by another record. It projects their stored geometry into UTM and groups the polygons into four size bands. Scan records link polygons to grid cells, and a left join keeps cells with no retained polygons. Python produces the figures directly from the aggregate JSON. No labeled holdout was available for an accuracy benchmark.
+
+\section{Results}
+\subsection{Coverage and progress}
+On November 23, 2026, local time in Ann Arbor, the first recorded cell start was at 8:03 p.m. The first completion came at 8:10 p.m. and the last at 10:12 p.m. The recorded interval from first start to final completion was about 129 minutes. All 365 cells had one completed pass in the archived grid. The clipped cells sum to 75.83~km$^2$ inside the municipal boundary. The grid count includes cells only partly inside the city, so multiplying 365 by the area of a full square would overstate the area inside the boundary.
+
+Figure~\ref{fig:progress} plots the completion timestamps. There were 87 completed cells in the first 60 minutes and 209 by 90 minutes. The rising line shows when the database recorded completions. It does not separate model inference from imagery requests, polygon processing or database writes. The first part of the curve has fewer completions than much of the later part. The snapshot has too little timing detail to assign that pattern to any one step. The times describe this scan and do not benchmark another machine or imagery service.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{footprint_agreement.pdf}
-\caption{Agreement by Microsoft footprint area. From top to bottom, the groups contain 1,030, 12,501, 12,160 and 1,896 polygons. Each marker uses the number of Microsoft polygons in its own group as the denominator.}
-\label{fig:size}
+\includegraphics[width=\columnwidth]{scan_progress.pdf}
+\caption{Cumulative completed grid cells. Elapsed time starts at the earliest recorded cell start. The final point represents 365 completed cells.}
+\label{fig:progress}
 \end{figure}
 
-Agreement increased across the four size groups (Fig.~\ref{fig:size}). Below 50~m$^2$, 307 of 1,030 Microsoft polygons shared some area with the project layer and only four reached IoU 0.50. At or above 500~m$^2$, 1,851 of 1,896 shared area and 1,459 reached that threshold. In absolute terms, the 50 to under 150~m$^2$ group had the most Microsoft polygons with no overlap (5,983). That group offers a starting point for manual review.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{scan_grid.pdf}
+\caption{Exportable polygons by 500-m scan cell. The colors show counts. Cells at the city boundary are drawn only where they overlap the city.}
+\label{fig:grid}
+\end{figure}
 
-\subsection{Interpretation and limitations}
-Small outlines can have low IoU even when their edges are close. For identical square roofs of side $s$ and horizontal offset $d<s$, the IoU is $(s-d)/(s+d)$. A fixed offset takes away a larger share of the overlap for a smaller roof. Other possible sources of disagreement include missed detections, filtering, different image dates and boundary clipping. The two inventories alone cannot identify which explanation applies to a given roof or support estimates of precision and recall.
+\subsection{Where the scan retained polygons}
+The snapshot held 21,725 detections. Of these, 21,644 were eligible for export and 81 were rejected. All 21,644 exportable polygons link to a 500-m cell through their scan records. The event history includes 21,725 scan insertions, 32 explicit confirmation actions and 81 rejection actions. A city scan assigns the default export status automatically. An explicit confirmation is a separate recorded event. A reviewer can inspect a roof without changing any record, so the log cannot show how many roofs were viewed. The rejected share of 0.37\% describes a database status.
+
+Across the 365 cells, the median was 55 exportable polygons. The middle half ran from 22 to 95 per cell, and the maximum was 198. Twenty-four cells had none. In 19 of those 24 cells, less than half of the nominal square lay inside the city. Figure~\ref{fig:grid} makes that boundary effect visible. A dark cell could contain more buildings, cover more land inside the boundary, have better roof visibility or reflect a combination of those factors. A light cell could contain missed roofs. The map reports what the pipeline saved in each cell.
+
+\begin{table}[t]
+\caption{Grid cells grouped by the share inside Ann Arbor}
+\label{tab:boundary}
+\centering
+\begin{tabular}{lrrr}
+\hline
+Share of square in city & Cells & Zero polygons & Median count \\
+\hline
+Below 50\%    & 55  & 19 & 2 \\
+50 to below 99\% & 99 & 2  & 45 \\
+99\% or more & 211 & 3 & 86 \\
+\hline
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:boundary} puts the boundary effect in numbers. The 55 cells with less than half their nominal area inside the city retained a median of two polygons. The median was 86 in the 211 cells with at least 99\% of their area inside. Across those groups, 19 of 55 and 3 of 211 cells, respectively, retained nothing. The difference is useful for reading the map because every cell originally has the same nominal side length. The land it contributes to the study can be very different.
+
+It would be tempting to divide each count by its clipped area and rank the resulting values as building density. For a sliver of land, keeping or losing one roof can swing that value by a large amount. The location of the municipal edge can also coincide with a road, water or a large lot. The results therefore report counts and show the amount of area inside the boundary separately. To compare densities, a later study could first group adjacent small pieces or use larger geographic units and then validate the inventory within them.
+
+\subsection{Footprint areas}
+The median polygon covered 267.45~m$^2$. The first and third quartiles were 193.47 and 384.31~m$^2$. Figure~\ref{fig:areas} shows the same inventory grouped into area bands. The 150 to under 500~m$^2$ band was the largest by count, with 15,497 polygons (71.6\%). There were 3,528 polygons of at least 500~m$^2$ and only 15 below 50~m$^2$. The measurements use the stored geometries after clipping and simplification.
+
+The small number of polygons below 50~m$^2$ deserves a closer look before someone uses the layer to count sheds, garages or other small structures. Resizing and the pixel cutoff can make small masks harder to retain. Canopy or shadows can hide parts of a roof. Ownership and clipping can change how much of a polygon appears in the final layer. The project has no independently labeled size inventory, so the analysis cannot determine how much of the pattern comes from the detector and how much reflects the buildings themselves.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{footprint_areas.pdf}
+\caption{Area of the 21,644 exportable polygons. Area was recomputed from stored geometry in UTM zone 17N. Each bar counts polygons in its size band.}
+\label{fig:areas}
+\end{figure}
+
+\section{Discussion}
+\subsection{What the layer can support}
+The scan turned a city-scale imagery service into a layer that can be inspected one outline at a time. A reviewer can compare a polygon with the imagery, record a decision and export updated geometry. The projected area and scan cell can also help decide what to review. For example, a sample drawn only from the darkest cells in Fig.~\ref{fig:grid} would mostly examine places where the model returned many polygons. A sample across high- and low-output cells would include places where roofs might have been missed.
+
+A cell records coverage. A detection polygon records one retained shape. A real building can have no retained polygon, one polygon or several. Two adjacent roofs may be joined, or one complex roof may be split into pieces. A reviewer may fix either error in the map. Polygon counts are useful for monitoring the pipeline and assigning review work. Address, parcel, household and building totals would require different records or additional validation.
+
+The export links each outline to an identifier and stores its area, coordinates, review state and model. A GIS user can join that table back to an edited copy of the layer and trace a discrepancy to the saved scan. A project concerned with large roofs can start from area and inspect a small subset. For an inventory of accessory structures, the count of very small polygons suggests that the same workflow needs additional checks. This is one reason to keep geometric attributes with the outlines instead of publishing a citywide total alone.
+
+Timing has a similar distinction. The elapsed time summarizes the archived job. A future run could record when each crop request begins and ends, the model device, inference time and the polygon count at each processing stage. Those fields would help determine whether a delay came from imagery, the worker or geometry processing. The completion graph here confirms that the system made progress and reached the end of the grid.
+
+\subsection{Accuracy and future validation}
+The project does not have an independent, date-matched set of roof outlines. Some exportable shapes may be false detections. Some roofs may be absent because of occlusion, thresholds, image resolution or roof appearance. Courtyards and overhangs also raise questions about what a footprint should include. A validation set would need annotation rules that follow the study's definition of a visible roof outline.
+
+A follow-up would select image windows across neighborhoods, roof sizes and canopy conditions. It would include windows where the model retained nothing. A reviewer would trace every visible roof in each window before seeing the detections. Matching polygons at a stated IoU threshold would help identify missed roofs, extra detections and poor boundary matches. Reporting precision and recall by roof size would show whether small roofs are disproportionately missed. A separate holdout would provide a fairer way to compare later changes to prompts or thresholds.
+
+Boundary quality deserves a separate check even for roofs the model finds. A roof can match spatially while missing a wing or including the adjacent driveway. An evaluation could keep the IoU for matched roofs and record what caused major disagreements, such as merged outlines, missing sections or an offset between image sources. That would distinguish errors in locating a roof from errors in drawing it. A repeated annotation on a small subset would also show how much reviewers agree on what the visible roof includes.
+
+If the project were extended to train a model, it would first need locally annotated imagery. Overlapping or nearby crops should stay together when making training and test splits, since the same roof could otherwise appear in both. The frozen-checkpoint run provides a starting configuration. Comparing it with a fine-tuned checkpoint under the same geographic and postprocessing rules would help separate training effects from changes elsewhere in the pipeline.
+
+\subsection{Reproducing the results}
+The repository includes the city boundary, the pinned model instructions, the Python processing code and the query that created the aggregate snapshot. The archived counts let a reader redraw the map and charts without obtaining imagery or weights. A fresh city scan needs the gated checkpoint, a PostGIS database and access to the imagery service. Fetching the same extent again can produce newer imagery. Recording image identifiers and a complete settings file for every run would make future comparisons easier to interpret.
+
+The repository supports two levels of reproduction. At the first level, a reader can inspect the archived counts, rebuild the three figures and compile the paper without a running database. At the second level, a reader can start the application, obtain the checkpoint and make another pass across the full city. Each step can be checked independently. For a first run, the script can scan three example locations near campus, downtown and the Old West Side. This gives the operator a way to check imagery requests, model output and map alignment before committing to the full grid.
 
 \section{Conclusion}
-The citywide scan produced 21,644 exportable polygons. At IoU 0.50, agreement with Microsoft's outlines rose from 0.4\% below 50~m$^2$ to 77.0\% at or above 500~m$^2$. The comparison identifies where the maps disagree. To measure detection accuracy, a reviewer could sample image areas, trace every visible roof before looking at either inventory and compare both layers against those annotations.
+The pipeline processed all 365 cells of Ann Arbor's 500-m grid and produced 21,644 exportable roof polygons across 75.83~km$^2$ inside the Census boundary. The median polygon area was 267.45~m$^2$, and the middle half of the cells retained between 22 and 95 polygons. The result is an executable path from aerial imagery through SAM~3 inference, polygon construction and export, with records that show where the scan completed. An independent sample of traced roofs would allow the project to estimate how accurately and completely the layer represents the city.
 
+\newpage
 \begin{thebibliography}{00}
-\bibitem{microsoft} Microsoft, “US Building Footprints,” dataset repository. Accessed: Dec.~7, 2026. [Online]. Available: \url{https://github.com/microsoft/USBuildingFootprints}
-\bibitem{heris} M.~P. Heris, N.~L. Foks, K.~J. Bagstad, A. Troy, and Z.~H. Ancona, “A rasterized building footprint dataset for the United States,” \emph{Scientific Data}, vol.~7, Art.~207, 2020, \href{https://doi.org/10.1038/s41597-020-0542-3}{doi: 10.1038/s41597-020-0542-3}.
-\bibitem{zorzi} S. Zorzi, S. Bazrafkan, S. Habenschuss, and F. Fraundorfer, “PolyWorld: Polygonal building extraction with graph neural networks in satellite images,” in \emph{Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition}, 2022, pp.~1938--1947, \href{https://doi.org/10.1109/CVPR52688.2022.00189}{doi: 10.1109/CVPR52688.2022.00189}.
-\bibitem{kirillov} A. Kirillov \emph{et al.}, “Segment anything,” in \emph{Proc. IEEE/CVF Int. Conf. Computer Vision}, 2023, pp.~3992--4003, \href{https://doi.org/10.1109/ICCV51070.2023.00371}{doi: 10.1109/ICCV51070.2023.00371}.
-\bibitem{ren} S. Ren \emph{et al.}, “Segment anything, from space?” in \emph{Proc. IEEE/CVF Winter Conf. Applications of Computer Vision}, 2024, pp.~8340--8350, \href{https://doi.org/10.1109/WACV57701.2024.00817}{doi: 10.1109/WACV57701.2024.00817}.
-\bibitem{carion} N. Carion \emph{et al.}, “SAM 3: Segment anything with concepts,” in \emph{Proc. Int. Conf. Learning Representations}, 2026. [Online]. Available: \url{https://openreview.net/forum?id=r35clVtGzw}
-\bibitem{census} U.S. Census Bureau, Geography Division, “2025 TIGER/Line shapefiles: Places,” Michigan, 2025. Accessed: Dec.~7, 2026. [Online]. Available: \url{https://www.census.gov/cgi-bin/geo/shapefiles/index.php?layergroup=Places&year=2025}
-\bibitem{usgs} U.S. Geological Survey, “USGSNAIPPlus (ImageServer),” The National Map. Accessed: Dec.~7, 2026. [Online]. Available: \url{https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer}
-\bibitem{weights} Meta, “SAM 3,” model card and checkpoint, rev.~3c879f39. Accessed: Dec.~7, 2026. [Online]. Available: \href{https://huggingface.co/facebook/sam3/tree/3c879f39826c281e95690f02c7821c4de09afae7}{\nolinkurl{https://huggingface.co/facebook/sam3}}
-\bibitem{snapshot} T. Sherpa, “Ann Arbor building footprint study: Spatial query and aggregate counts,” project repository, tag submission-v1, 2026. [Online]. Available: \href{https://github.com/tsherpa4142/Sherpa_DataSci_FinalProject/tree/submission-v1/docs}{Class repository, submission-v1}
+\bibitem{maggiori} E. Maggiori, Y. Tarabalka, G. Charpiat, and P. Alliez, “Can semantic labeling methods generalize to any city? The Inria aerial image labeling benchmark,” in \emph{Proc. IEEE Int. Geosci. Remote Sens. Symp.}, 2017, pp.~3226--3229, \href{https://doi.org/10.1109/IGARSS.2017.8127684}{doi: 10.1109/IGARSS.2017.8127684}.
+\bibitem{zorzi} S. Zorzi, S. Bazrafkan, S. Habenschuss, and F. Fraundorfer, “PolyWorld: Polygonal building extraction with graph neural networks in satellite images,” in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit.}, 2022, pp.~1938--1947, \href{https://doi.org/10.1109/CVPR52688.2022.00189}{doi: 10.1109/CVPR52688.2022.00189}.
+\bibitem{kirillov} A. Kirillov \emph{et al.}, “Segment anything,” in \emph{Proc. IEEE/CVF Int. Conf. Comput. Vis.}, 2023, pp.~3992--4003, \href{https://doi.org/10.1109/ICCV51070.2023.00371}{doi: 10.1109/ICCV51070.2023.00371}.
+\bibitem{ren} S. Ren \emph{et al.}, “Segment anything, from space?” in \emph{Proc. IEEE/CVF Winter Conf. Appl. Comput. Vis.}, 2024, pp.~8340--8350, \href{https://doi.org/10.1109/WACV57701.2024.00817}{doi: 10.1109/WACV57701.2024.00817}.
+\bibitem{ji} Y. Ji \emph{et al.}, “Segment Anything Model-based building footprint extraction for residential complex spatial assessment using LiDAR data and very high-resolution imagery,” \emph{Remote Sens.}, vol.~16, no.~14, Art.~2661, 2024, \href{https://doi.org/10.3390/rs16142661}{doi: 10.3390/rs16142661}.
+\bibitem{feng} W. Feng, F. Guan, J. Tu, and W. Xu, “BuildingSAM: A dual-branch feature-augmented Segment Anything Model for remote sensing building extraction,” \emph{IEEE Geosci. Remote Sens. Lett.}, vol.~22, pp.~1--5, Art.~6008605, 2025, \href{https://doi.org/10.1109/LGRS.2025.3568386}{doi: 10.1109/LGRS.2025.3568386}.
+\bibitem{carion} N. Carion \emph{et al.}, “SAM 3: Segment anything with concepts,” in \emph{Proc. Int. Conf. Learn. Representations}, 2026. [Online]. Available: \href{https://proceedings.iclr.cc/paper_files/paper/2026/hash/e0982cbc81401df3430ee1ff780dc7a2-Abstract-Conference.html}{ICLR 2026 proceedings}.
+\bibitem{census} U.S. Census Bureau, Geography Division, “2025 TIGER/Line shapefiles: Places, Michigan,” 2025. [Online]. Available: \href{https://www2.census.gov/geo/tiger/TIGER2025/PLACE/tl_2025_26_place.zip}{Michigan places shapefile}.
+\bibitem{usgs} U.S. Geological Survey, “USGSNAIPPlus (ImageServer),” The National Map. [Online]. Available: \url{https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer}
+\bibitem{weights} Meta, “SAM 3,” model card and checkpoint, rev.~3c879f39. [Online]. Available: \href{https://huggingface.co/facebook/sam3/tree/3c879f39826c281e95690f02c7821c4de09afae7}{Hugging Face checkpoint}.
+\bibitem{snapshot} T. Sherpa, “Ann Arbor city scan: Aggregated results and analysis query,” 2026. [Online]. Available: \href{https://github.com/tsherpa4142/Sherpa_DataSci_FinalProject/tree/scan-results-v1/docs}{Project snapshot, scan-results-v1}.
 \end{thebibliography}
 \end{document}

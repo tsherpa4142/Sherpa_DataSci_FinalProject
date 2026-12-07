@@ -1,55 +1,2976 @@
 {
-    "project": {
-        "total": 21644,
-        "iou_50": 12380,
-        "overlapping": 19402
-    },
-    "grid_500m": {
+    "grid": {
         "total": 365,
-        "scanned": 365,
+        "size_m": 500,
+        "completed": 365,
+        "first_start": "2026-11-24T01:03:14.921199+00:00",
+        "total_passes": 365,
         "last_completion": "2026-11-24T03:12:06.942689+00:00",
+        "clipped_area_km2": 75.832,
         "first_completion": "2026-11-24T01:10:11.979614+00:00"
     },
-    "event_counts": {
+    "cells": [
+        {
+            "west_m": 276000,
+            "area_m2": 89857.40,
+            "south_m": 4678000,
+            "exportable": 4,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:39:50.333155+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 187497.07,
+            "south_m": 4678000,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:40:10.862029+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 33704.43,
+            "south_m": 4678000,
+            "exportable": 1,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:40:28.137056+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 3545.53,
+            "south_m": 4678500,
+            "exportable": 1,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:40:47.036164+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 59667.60,
+            "south_m": 4678500,
+            "exportable": 15,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:41:00.205373+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 61678.44,
+            "south_m": 4678500,
+            "exportable": 6,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:41:19.172382+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 63068.08,
+            "south_m": 4678500,
+            "exportable": 5,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:41:35.86752+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 60368.11,
+            "south_m": 4678500,
+            "exportable": 7,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:41:53.422896+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 181974.57,
+            "south_m": 4678500,
+            "exportable": 16,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:43:19.732991+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 250000.00,
+            "south_m": 4678500,
+            "exportable": 24,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:43:03.12276+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 133356.81,
+            "south_m": 4678500,
+            "exportable": 10,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:43:55.740093+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 63498.82,
+            "south_m": 4678500,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:44:32.142296+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 477.84,
+            "south_m": 4678500,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:44:46.882146+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 11058.73,
+            "south_m": 4679000,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:46:18.181388+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 250000.00,
+            "south_m": 4679000,
+            "exportable": 25,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:45:19.891225+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 250000.00,
+            "south_m": 4679000,
+            "exportable": 20,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:45:38.747248+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 250000.00,
+            "south_m": 4679000,
+            "exportable": 47,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:45:53.61869+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 240837.57,
+            "south_m": 4679000,
+            "exportable": 77,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:46:34.677668+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 250000.00,
+            "south_m": 4679000,
+            "exportable": 103,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:46:47.734243+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 250000.00,
+            "south_m": 4679000,
+            "exportable": 86,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:46:59.420692+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 250000.00,
+            "south_m": 4679000,
+            "exportable": 34,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:47:13.229493+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 250000.00,
+            "south_m": 4679000,
+            "exportable": 27,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:47:26.725012+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 150150.91,
+            "south_m": 4679000,
+            "exportable": 31,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:47:38.986935+00:00"
+        },
+        {
+            "west_m": 272500,
+            "area_m2": 27208.81,
+            "south_m": 4679500,
+            "exportable": 2,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:47:52.493412+00:00"
+        },
+        {
+            "west_m": 273000,
+            "area_m2": 151216.20,
+            "south_m": 4679500,
+            "exportable": 7,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:48:07.106383+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 175871.55,
+            "south_m": 4679500,
+            "exportable": 10,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:48:20.718784+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 250000.00,
+            "south_m": 4679500,
+            "exportable": 23,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:48:32.320676+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 250000.00,
+            "south_m": 4679500,
+            "exportable": 49,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:48:45.577856+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 250000.00,
+            "south_m": 4679500,
+            "exportable": 74,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:48:58.19056+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 243083.74,
+            "south_m": 4679500,
+            "exportable": 71,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:49:09.962694+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 250000.00,
+            "south_m": 4679500,
+            "exportable": 75,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:49:22.175645+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 250000.00,
+            "south_m": 4679500,
+            "exportable": 112,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:49:36.857584+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 250000.00,
+            "south_m": 4679500,
+            "exportable": 127,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:49:48.193134+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 250000.00,
+            "south_m": 4679500,
+            "exportable": 93,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:50:01.389722+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 223055.95,
+            "south_m": 4679500,
+            "exportable": 124,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:50:14.198725+00:00"
+        },
+        {
+            "west_m": 278500,
+            "area_m2": 1035.37,
+            "south_m": 4679500,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:50:27.265221+00:00"
+        },
+        {
+            "west_m": 272000,
+            "area_m2": 35593.85,
+            "south_m": 4680000,
+            "exportable": 8,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:50:41.049051+00:00"
+        },
+        {
+            "west_m": 272500,
+            "area_m2": 226486.15,
+            "south_m": 4680000,
+            "exportable": 50,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:50:56.230084+00:00"
+        },
+        {
+            "west_m": 273000,
+            "area_m2": 250000.00,
+            "south_m": 4680000,
+            "exportable": 34,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:51:11.554156+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 250000.00,
+            "south_m": 4680000,
+            "exportable": 22,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:51:24.069246+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 250000.00,
+            "south_m": 4680000,
+            "exportable": 21,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:51:37.340733+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 250000.00,
+            "south_m": 4680000,
+            "exportable": 58,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:51:51.804978+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 250000.00,
+            "south_m": 4680000,
+            "exportable": 148,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:52:06.993767+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 248469.92,
+            "south_m": 4680000,
+            "exportable": 86,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:52:19.216562+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 250000.00,
+            "south_m": 4680000,
+            "exportable": 61,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:52:30.930187+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 250000.00,
+            "south_m": 4680000,
+            "exportable": 105,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:52:42.957957+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 250000.00,
+            "south_m": 4680000,
+            "exportable": 120,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:52:56.4366+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 250000.00,
+            "south_m": 4680000,
+            "exportable": 104,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:11:34.761244+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 250000.00,
+            "south_m": 4680000,
+            "exportable": 126,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:53:11.411244+00:00"
+        },
+        {
+            "west_m": 278500,
+            "area_m2": 35770.95,
+            "south_m": 4680000,
+            "exportable": 7,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:53:22.888175+00:00"
+        },
+        {
+            "west_m": 271500,
+            "area_m2": 45887.54,
+            "south_m": 4680500,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:53:36.913061+00:00"
+        },
+        {
+            "west_m": 272000,
+            "area_m2": 217913.14,
+            "south_m": 4680500,
+            "exportable": 13,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:53:48.811823+00:00"
+        },
+        {
+            "west_m": 272500,
+            "area_m2": 246231.29,
+            "south_m": 4680500,
+            "exportable": 87,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:54:09.074196+00:00"
+        },
+        {
+            "west_m": 273000,
+            "area_m2": 249961.95,
+            "south_m": 4680500,
+            "exportable": 40,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:54:23.09941+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 250000.00,
+            "south_m": 4680500,
+            "exportable": 36,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:54:49.579541+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 250000.00,
+            "south_m": 4680500,
+            "exportable": 24,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:55:02.33246+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 250000.00,
+            "south_m": 4680500,
+            "exportable": 69,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:55:17.138568+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 249487.99,
+            "south_m": 4680500,
+            "exportable": 116,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:55:32.506783+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 223009.01,
+            "south_m": 4680500,
+            "exportable": 96,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:55:47.612883+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 250000.00,
+            "south_m": 4680500,
+            "exportable": 70,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:55:59.258542+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 250000.00,
+            "south_m": 4680500,
+            "exportable": 125,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:56:12.509826+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 250000.00,
+            "south_m": 4680500,
+            "exportable": 133,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:56:27.298019+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 250000.00,
+            "south_m": 4680500,
+            "exportable": 198,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:56:41.363394+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 250000.00,
+            "south_m": 4680500,
+            "exportable": 134,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:56:54.592094+00:00"
+        },
+        {
+            "west_m": 278500,
+            "area_m2": 78175.92,
+            "south_m": 4680500,
+            "exportable": 5,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:57:08.340612+00:00"
+        },
+        {
+            "west_m": 271000,
+            "area_m2": 16798.46,
+            "south_m": 4681000,
+            "exportable": 2,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:57:21.194152+00:00"
+        },
+        {
+            "west_m": 271500,
+            "area_m2": 206062.09,
+            "south_m": 4681000,
+            "exportable": 104,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:57:44.340225+00:00"
+        },
+        {
+            "west_m": 272000,
+            "area_m2": 250000.00,
+            "south_m": 4681000,
+            "exportable": 115,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:57:58.035134+00:00"
+        },
+        {
+            "west_m": 272500,
+            "area_m2": 250000.00,
+            "south_m": 4681000,
+            "exportable": 68,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:58:13.85397+00:00"
+        },
+        {
+            "west_m": 273000,
+            "area_m2": 250000.00,
+            "south_m": 4681000,
+            "exportable": 94,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:58:30.181664+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 250000.00,
+            "south_m": 4681000,
+            "exportable": 31,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:58:45.229598+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 250000.00,
+            "south_m": 4681000,
+            "exportable": 32,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:59:06.454694+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 250000.00,
+            "south_m": 4681000,
+            "exportable": 93,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:59:20.396133+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 249392.27,
+            "south_m": 4681000,
+            "exportable": 115,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:59:35.939637+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 246500.54,
+            "south_m": 4681000,
+            "exportable": 107,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:59:51.569599+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 250000.00,
+            "south_m": 4681000,
+            "exportable": 90,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:00:07.575775+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 250000.00,
+            "south_m": 4681000,
+            "exportable": 124,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:00:22.256486+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 250000.00,
+            "south_m": 4681000,
+            "exportable": 107,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:00:47.336099+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 250000.00,
+            "south_m": 4681000,
+            "exportable": 88,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:01:03.252528+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 239664.53,
+            "south_m": 4681000,
+            "exportable": 127,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:01:19.152274+00:00"
+        },
+        {
+            "west_m": 278500,
+            "area_m2": 58564.47,
+            "south_m": 4681000,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:01:32.372829+00:00"
+        },
+        {
+            "west_m": 270500,
+            "area_m2": 10077.96,
+            "south_m": 4681500,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:01:44.353173+00:00"
+        },
+        {
+            "west_m": 271000,
+            "area_m2": 192815.27,
+            "south_m": 4681500,
+            "exportable": 94,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:01:57.921284+00:00"
+        },
+        {
+            "west_m": 271500,
+            "area_m2": 250000.00,
+            "south_m": 4681500,
+            "exportable": 100,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:02:13.115133+00:00"
+        },
+        {
+            "west_m": 272000,
+            "area_m2": 250000.00,
+            "south_m": 4681500,
+            "exportable": 126,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:02:30.211827+00:00"
+        },
+        {
+            "west_m": 272500,
+            "area_m2": 222719.20,
+            "south_m": 4681500,
+            "exportable": 91,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:02:44.442059+00:00"
+        },
+        {
+            "west_m": 273000,
+            "area_m2": 242303.70,
+            "south_m": 4681500,
+            "exportable": 42,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:02:59.217074+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 229938.48,
+            "south_m": 4681500,
+            "exportable": 22,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:03:16.399804+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 227382.26,
+            "south_m": 4681500,
+            "exportable": 71,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:03:35.321965+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 250000.00,
+            "south_m": 4681500,
+            "exportable": 92,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:03:48.75455+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 250000.00,
+            "south_m": 4681500,
+            "exportable": 102,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:04:01.53703+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 250000.00,
+            "south_m": 4681500,
+            "exportable": 105,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:04:17.148255+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 250000.00,
+            "south_m": 4681500,
+            "exportable": 103,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:04:29.580264+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 250000.00,
+            "south_m": 4681500,
+            "exportable": 1,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:04:42.338585+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 250000.00,
+            "south_m": 4681500,
+            "exportable": 38,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:04:54.362634+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 250000.00,
+            "south_m": 4681500,
+            "exportable": 62,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:05:07.186691+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 233163.76,
+            "south_m": 4681500,
+            "exportable": 36,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:05:20.94958+00:00"
+        },
+        {
+            "west_m": 278500,
+            "area_m2": 8232.87,
+            "south_m": 4681500,
+            "exportable": 7,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:05:34.628724+00:00"
+        },
+        {
+            "west_m": 270000,
+            "area_m2": 1549.12,
+            "south_m": 4682000,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:05:51.961623+00:00"
+        },
+        {
+            "west_m": 270500,
+            "area_m2": 176609.17,
+            "south_m": 4682000,
+            "exportable": 94,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:06:03.90252+00:00"
+        },
+        {
+            "west_m": 271000,
+            "area_m2": 250000.00,
+            "south_m": 4682000,
+            "exportable": 135,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:06:16.297134+00:00"
+        },
+        {
+            "west_m": 271500,
+            "area_m2": 250000.00,
+            "south_m": 4682000,
+            "exportable": 141,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:06:27.237465+00:00"
+        },
+        {
+            "west_m": 272000,
+            "area_m2": 250000.00,
+            "south_m": 4682000,
+            "exportable": 67,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:06:51.005307+00:00"
+        },
+        {
+            "west_m": 272500,
+            "area_m2": 250000.00,
+            "south_m": 4682000,
+            "exportable": 28,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:07:06.33308+00:00"
+        },
+        {
+            "west_m": 273000,
+            "area_m2": 250000.00,
+            "south_m": 4682000,
+            "exportable": 20,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:07:19.340483+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 247986.55,
+            "south_m": 4682000,
+            "exportable": 21,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:07:36.159501+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 244135.83,
+            "south_m": 4682000,
+            "exportable": 82,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:07:49.280653+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 250000.00,
+            "south_m": 4682000,
+            "exportable": 114,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:08:01.742096+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 250000.00,
+            "south_m": 4682000,
+            "exportable": 111,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:08:14.94324+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 250000.00,
+            "south_m": 4682000,
+            "exportable": 89,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:08:32.138601+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 250000.00,
+            "south_m": 4682000,
+            "exportable": 70,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:08:44.351396+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 250000.00,
+            "south_m": 4682000,
+            "exportable": 71,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:08:56.729168+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 241391.92,
+            "south_m": 4682000,
+            "exportable": 64,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:09:10.541444+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 250000.00,
+            "south_m": 4682000,
+            "exportable": 50,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:09:23.356537+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 244210.76,
+            "south_m": 4682000,
+            "exportable": 89,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:09:48.977674+00:00"
+        },
+        {
+            "west_m": 278500,
+            "area_m2": 98866.85,
+            "south_m": 4682000,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:10:06.330606+00:00"
+        },
+        {
+            "west_m": 270000,
+            "area_m2": 62387.76,
+            "south_m": 4682500,
+            "exportable": 5,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:10:18.594052+00:00"
+        },
+        {
+            "west_m": 270500,
+            "area_m2": 250000.00,
+            "south_m": 4682500,
+            "exportable": 88,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:10:31.315386+00:00"
+        },
+        {
+            "west_m": 271000,
+            "area_m2": 250000.00,
+            "south_m": 4682500,
+            "exportable": 133,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:10:44.60492+00:00"
+        },
+        {
+            "west_m": 271500,
+            "area_m2": 250000.00,
+            "south_m": 4682500,
+            "exportable": 108,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:10:59.937664+00:00"
+        },
+        {
+            "west_m": 272000,
+            "area_m2": 250000.00,
+            "south_m": 4682500,
+            "exportable": 100,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:11:13.584013+00:00"
+        },
+        {
+            "west_m": 272500,
+            "area_m2": 250000.00,
+            "south_m": 4682500,
+            "exportable": 97,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:11:29.38057+00:00"
+        },
+        {
+            "west_m": 273000,
+            "area_m2": 250000.00,
+            "south_m": 4682500,
+            "exportable": 53,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:11:41.773675+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 250000.00,
+            "south_m": 4682500,
+            "exportable": 38,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:11:55.119811+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 250000.00,
+            "south_m": 4682500,
+            "exportable": 86,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:12:07.776995+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 250000.00,
+            "south_m": 4682500,
+            "exportable": 102,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:12:22.539036+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 250000.00,
+            "south_m": 4682500,
+            "exportable": 96,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:12:37.084596+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 250000.00,
+            "south_m": 4682500,
+            "exportable": 93,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:12:50.931144+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 250000.00,
+            "south_m": 4682500,
+            "exportable": 70,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:13:03.63989+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 250000.00,
+            "south_m": 4682500,
+            "exportable": 87,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:13:19.176494+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 250000.00,
+            "south_m": 4682500,
+            "exportable": 43,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:13:37.426842+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 187073.35,
+            "south_m": 4682500,
+            "exportable": 45,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:13:49.776709+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 215063.45,
+            "south_m": 4682500,
+            "exportable": 25,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:14:04.700962+00:00"
+        },
+        {
+            "west_m": 278500,
+            "area_m2": 167643.39,
+            "south_m": 4682500,
+            "exportable": 4,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:14:18.228485+00:00"
+        },
+        {
+            "west_m": 270000,
+            "area_m2": 76867.13,
+            "south_m": 4683000,
+            "exportable": 2,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:14:32.585572+00:00"
+        },
+        {
+            "west_m": 270500,
+            "area_m2": 245410.29,
+            "south_m": 4683000,
+            "exportable": 68,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:14:45.28571+00:00"
+        },
+        {
+            "west_m": 271000,
+            "area_m2": 250000.00,
+            "south_m": 4683000,
+            "exportable": 109,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:15:01.817579+00:00"
+        },
+        {
+            "west_m": 271500,
+            "area_m2": 250000.00,
+            "south_m": 4683000,
+            "exportable": 115,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:15:15.25415+00:00"
+        },
+        {
+            "west_m": 272000,
+            "area_m2": 250000.00,
+            "south_m": 4683000,
+            "exportable": 136,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:15:30.130549+00:00"
+        },
+        {
+            "west_m": 272500,
+            "area_m2": 250000.00,
+            "south_m": 4683000,
+            "exportable": 82,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:15:41.594673+00:00"
+        },
+        {
+            "west_m": 273000,
+            "area_m2": 250000.00,
+            "south_m": 4683000,
+            "exportable": 91,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:15:54.547385+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 250000.00,
+            "south_m": 4683000,
+            "exportable": 77,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:16:08.251072+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 250000.00,
+            "south_m": 4683000,
+            "exportable": 97,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:16:20.641077+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 250000.00,
+            "south_m": 4683000,
+            "exportable": 87,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:16:34.586949+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 250000.00,
+            "south_m": 4683000,
+            "exportable": 98,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:16:48.006406+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 250000.00,
+            "south_m": 4683000,
+            "exportable": 88,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:17:09.494743+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 243489.71,
+            "south_m": 4683000,
+            "exportable": 74,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:17:24.757116+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 250000.00,
+            "south_m": 4683000,
+            "exportable": 86,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:17:40.323243+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 250000.00,
+            "south_m": 4683000,
+            "exportable": 46,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:17:58.026594+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 193752.46,
+            "south_m": 4683000,
+            "exportable": 27,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:18:15.178008+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 248926.49,
+            "south_m": 4683000,
+            "exportable": 4,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:18:28.78656+00:00"
+        },
+        {
+            "west_m": 278500,
+            "area_m2": 243641.20,
+            "south_m": 4683000,
+            "exportable": 19,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:18:44.364956+00:00"
+        },
+        {
+            "west_m": 279000,
+            "area_m2": 138973.80,
+            "south_m": 4683000,
+            "exportable": 4,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:18:57.481683+00:00"
+        },
+        {
+            "west_m": 269000,
+            "area_m2": 4363.68,
+            "south_m": 4683500,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:19:14.365965+00:00"
+        },
+        {
+            "west_m": 269500,
+            "area_m2": 36806.21,
+            "south_m": 4683500,
+            "exportable": 12,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:19:28.14452+00:00"
+        },
+        {
+            "west_m": 270000,
+            "area_m2": 128763.81,
+            "south_m": 4683500,
+            "exportable": 49,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:19:41.439421+00:00"
+        },
+        {
+            "west_m": 270500,
+            "area_m2": 250000.00,
+            "south_m": 4683500,
+            "exportable": 66,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:19:54.403048+00:00"
+        },
+        {
+            "west_m": 271000,
+            "area_m2": 250000.00,
+            "south_m": 4683500,
+            "exportable": 102,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:20:07.826904+00:00"
+        },
+        {
+            "west_m": 271500,
+            "area_m2": 250000.00,
+            "south_m": 4683500,
+            "exportable": 56,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:20:23.684882+00:00"
+        },
+        {
+            "west_m": 272000,
+            "area_m2": 250000.00,
+            "south_m": 4683500,
+            "exportable": 164,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:20:39.182006+00:00"
+        },
+        {
+            "west_m": 272500,
+            "area_m2": 250000.00,
+            "south_m": 4683500,
+            "exportable": 106,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:20:51.179096+00:00"
+        },
+        {
+            "west_m": 273000,
+            "area_m2": 250000.00,
+            "south_m": 4683500,
+            "exportable": 100,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:21:04.08098+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 250000.00,
+            "south_m": 4683500,
+            "exportable": 92,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:21:16.449071+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 250000.00,
+            "south_m": 4683500,
+            "exportable": 74,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:21:33.835423+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 250000.00,
+            "south_m": 4683500,
+            "exportable": 84,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:21:48.80472+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 250000.00,
+            "south_m": 4683500,
+            "exportable": 94,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:22:05.705215+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 250000.00,
+            "south_m": 4683500,
+            "exportable": 84,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:22:19.127925+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 176126.31,
+            "south_m": 4683500,
+            "exportable": 48,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:22:36.073741+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 174404.56,
+            "south_m": 4683500,
+            "exportable": 46,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:22:50.397581+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 249523.30,
+            "south_m": 4683500,
+            "exportable": 52,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:23:05.740927+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 248054.34,
+            "south_m": 4683500,
+            "exportable": 8,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:23:20.90024+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 144550.83,
+            "south_m": 4683500,
+            "exportable": 12,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:23:34.476975+00:00"
+        },
+        {
+            "west_m": 278500,
+            "area_m2": 250000.00,
+            "south_m": 4683500,
+            "exportable": 32,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:23:48.352727+00:00"
+        },
+        {
+            "west_m": 279000,
+            "area_m2": 110752.64,
+            "south_m": 4683500,
+            "exportable": 10,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:24:00.417284+00:00"
+        },
+        {
+            "west_m": 269000,
+            "area_m2": 123512.63,
+            "south_m": 4684000,
+            "exportable": 8,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:24:13.004549+00:00"
+        },
+        {
+            "west_m": 269500,
+            "area_m2": 181133.08,
+            "south_m": 4684000,
+            "exportable": 46,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:24:26.372497+00:00"
+        },
+        {
+            "west_m": 270000,
+            "area_m2": 250000.00,
+            "south_m": 4684000,
+            "exportable": 99,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:24:43.603251+00:00"
+        },
+        {
+            "west_m": 270500,
+            "area_m2": 250000.00,
+            "south_m": 4684000,
+            "exportable": 62,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:24:58.408752+00:00"
+        },
+        {
+            "west_m": 271000,
+            "area_m2": 245211.20,
+            "south_m": 4684000,
+            "exportable": 112,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:25:12.514728+00:00"
+        },
+        {
+            "west_m": 271500,
+            "area_m2": 239952.64,
+            "south_m": 4684000,
+            "exportable": 129,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:25:27.573037+00:00"
+        },
+        {
+            "west_m": 272000,
+            "area_m2": 250000.00,
+            "south_m": 4684000,
+            "exportable": 113,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:25:42.219906+00:00"
+        },
+        {
+            "west_m": 272500,
+            "area_m2": 250000.00,
+            "south_m": 4684000,
+            "exportable": 124,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:25:58.325288+00:00"
+        },
+        {
+            "west_m": 273000,
+            "area_m2": 250000.00,
+            "south_m": 4684000,
+            "exportable": 97,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:26:11.647988+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 250000.00,
+            "south_m": 4684000,
+            "exportable": 99,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:26:25.722046+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 250000.00,
+            "south_m": 4684000,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T01:10:11.979614+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 250000.00,
+            "south_m": 4684000,
+            "exportable": 92,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:26:39.188918+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 250000.00,
+            "south_m": 4684000,
+            "exportable": 55,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:26:52.8542+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 250000.00,
+            "south_m": 4684000,
+            "exportable": 58,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:27:10.5407+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 181183.49,
+            "south_m": 4684000,
+            "exportable": 36,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:27:21.979586+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 207217.94,
+            "south_m": 4684000,
+            "exportable": 10,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:27:36.515983+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 250000.00,
+            "south_m": 4684000,
+            "exportable": 42,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:27:51.418113+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 158633.95,
+            "south_m": 4684000,
+            "exportable": 12,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:28:13.761387+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 126651.58,
+            "south_m": 4684000,
+            "exportable": 27,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:28:27.630776+00:00"
+        },
+        {
+            "west_m": 278500,
+            "area_m2": 244093.58,
+            "south_m": 4684000,
+            "exportable": 38,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:28:42.959048+00:00"
+        },
+        {
+            "west_m": 279000,
+            "area_m2": 152013.62,
+            "south_m": 4684000,
+            "exportable": 13,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:29:00.107801+00:00"
+        },
+        {
+            "west_m": 269000,
+            "area_m2": 161948.47,
+            "south_m": 4684500,
+            "exportable": 25,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:29:14.130649+00:00"
+        },
+        {
+            "west_m": 269500,
+            "area_m2": 250000.00,
+            "south_m": 4684500,
+            "exportable": 100,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:29:32.836333+00:00"
+        },
+        {
+            "west_m": 270000,
+            "area_m2": 250000.00,
+            "south_m": 4684500,
+            "exportable": 63,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:29:53.661044+00:00"
+        },
+        {
+            "west_m": 270500,
+            "area_m2": 250000.00,
+            "south_m": 4684500,
+            "exportable": 46,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:30:11.618841+00:00"
+        },
+        {
+            "west_m": 271000,
+            "area_m2": 244639.30,
+            "south_m": 4684500,
+            "exportable": 96,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:30:31.643105+00:00"
+        },
+        {
+            "west_m": 271500,
+            "area_m2": 250000.00,
+            "south_m": 4684500,
+            "exportable": 102,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:31:03.698572+00:00"
+        },
+        {
+            "west_m": 272000,
+            "area_m2": 250000.00,
+            "south_m": 4684500,
+            "exportable": 110,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:31:18.681067+00:00"
+        },
+        {
+            "west_m": 272500,
+            "area_m2": 250000.00,
+            "south_m": 4684500,
+            "exportable": 101,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:31:32.562197+00:00"
+        },
+        {
+            "west_m": 273000,
+            "area_m2": 250000.00,
+            "south_m": 4684500,
+            "exportable": 71,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:31:44.936632+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 250000.00,
+            "south_m": 4684500,
+            "exportable": 87,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:31:57.698794+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 250000.00,
+            "south_m": 4684500,
+            "exportable": 82,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:32:11.516897+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 250000.00,
+            "south_m": 4684500,
+            "exportable": 56,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:11:49.550709+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 250000.00,
+            "south_m": 4684500,
+            "exportable": 23,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:32:26.34555+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 250000.00,
+            "south_m": 4684500,
+            "exportable": 2,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:32:44.405234+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 234160.08,
+            "south_m": 4684500,
+            "exportable": 17,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:32:59.234829+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 250000.00,
+            "south_m": 4684500,
+            "exportable": 5,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:33:13.317608+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 248225.11,
+            "south_m": 4684500,
+            "exportable": 55,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:33:25.800473+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 250000.00,
+            "south_m": 4684500,
+            "exportable": 78,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:33:38.825834+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 222679.69,
+            "south_m": 4684500,
+            "exportable": 71,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:33:51.810035+00:00"
+        },
+        {
+            "west_m": 278500,
+            "area_m2": 250000.00,
+            "south_m": 4684500,
+            "exportable": 59,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:34:07.039789+00:00"
+        },
+        {
+            "west_m": 279000,
+            "area_m2": 158459.92,
+            "south_m": 4684500,
+            "exportable": 22,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:34:26.827962+00:00"
+        },
+        {
+            "west_m": 269000,
+            "area_m2": 157650.90,
+            "south_m": 4685000,
+            "exportable": 49,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:34:40.562992+00:00"
+        },
+        {
+            "west_m": 269500,
+            "area_m2": 250000.00,
+            "south_m": 4685000,
+            "exportable": 46,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:34:54.288254+00:00"
+        },
+        {
+            "west_m": 270000,
+            "area_m2": 250000.00,
+            "south_m": 4685000,
+            "exportable": 99,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:35:15.568906+00:00"
+        },
+        {
+            "west_m": 270500,
+            "area_m2": 250000.00,
+            "south_m": 4685000,
+            "exportable": 87,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:35:29.180228+00:00"
+        },
+        {
+            "west_m": 271000,
+            "area_m2": 250000.00,
+            "south_m": 4685000,
+            "exportable": 96,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:35:47.934944+00:00"
+        },
+        {
+            "west_m": 271500,
+            "area_m2": 250000.00,
+            "south_m": 4685000,
+            "exportable": 84,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:36:01.81084+00:00"
+        },
+        {
+            "west_m": 272000,
+            "area_m2": 250000.00,
+            "south_m": 4685000,
+            "exportable": 111,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:36:17.656554+00:00"
+        },
+        {
+            "west_m": 272500,
+            "area_m2": 250000.00,
+            "south_m": 4685000,
+            "exportable": 151,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:36:31.850511+00:00"
+        },
+        {
+            "west_m": 273000,
+            "area_m2": 250000.00,
+            "south_m": 4685000,
+            "exportable": 106,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:36:45.929148+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 250000.00,
+            "south_m": 4685000,
+            "exportable": 118,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:37:01.70127+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 250000.00,
+            "south_m": 4685000,
+            "exportable": 52,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:37:17.450871+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 250000.00,
+            "south_m": 4685000,
+            "exportable": 28,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:37:30.106447+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 245324.65,
+            "south_m": 4685000,
+            "exportable": 30,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:37:42.795806+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 250000.00,
+            "south_m": 4685000,
+            "exportable": 11,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:37:55.764587+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 237199.20,
+            "south_m": 4685000,
+            "exportable": 23,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:38:09.381886+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 229069.89,
+            "south_m": 4685000,
+            "exportable": 10,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:38:22.555512+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 195800.86,
+            "south_m": 4685000,
+            "exportable": 16,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:38:37.965477+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 217986.36,
+            "south_m": 4685000,
+            "exportable": 64,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:38:56.410147+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 250000.00,
+            "south_m": 4685000,
+            "exportable": 113,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:39:15.030853+00:00"
+        },
+        {
+            "west_m": 278500,
+            "area_m2": 250000.00,
+            "south_m": 4685000,
+            "exportable": 95,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:39:28.681802+00:00"
+        },
+        {
+            "west_m": 279000,
+            "area_m2": 133366.13,
+            "south_m": 4685000,
+            "exportable": 25,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:39:46.281415+00:00"
+        },
+        {
+            "west_m": 269000,
+            "area_m2": 95092.27,
+            "south_m": 4685500,
+            "exportable": 30,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:40:02.379632+00:00"
+        },
+        {
+            "west_m": 269500,
+            "area_m2": 229397.47,
+            "south_m": 4685500,
+            "exportable": 106,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:40:18.336343+00:00"
+        },
+        {
+            "west_m": 270000,
+            "area_m2": 250000.00,
+            "south_m": 4685500,
+            "exportable": 117,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:40:30.106798+00:00"
+        },
+        {
+            "west_m": 270500,
+            "area_m2": 250000.00,
+            "south_m": 4685500,
+            "exportable": 195,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:40:44.314394+00:00"
+        },
+        {
+            "west_m": 271000,
+            "area_m2": 250000.00,
+            "south_m": 4685500,
+            "exportable": 113,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:40:58.877966+00:00"
+        },
+        {
+            "west_m": 271500,
+            "area_m2": 250000.00,
+            "south_m": 4685500,
+            "exportable": 110,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:41:13.938939+00:00"
+        },
+        {
+            "west_m": 272000,
+            "area_m2": 250000.00,
+            "south_m": 4685500,
+            "exportable": 99,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:41:29.041798+00:00"
+        },
+        {
+            "west_m": 272500,
+            "area_m2": 250000.00,
+            "south_m": 4685500,
+            "exportable": 101,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:41:42.53769+00:00"
+        },
+        {
+            "west_m": 273000,
+            "area_m2": 250000.00,
+            "south_m": 4685500,
+            "exportable": 108,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:41:55.944575+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 250000.00,
+            "south_m": 4685500,
+            "exportable": 30,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:42:10.340109+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 250000.00,
+            "south_m": 4685500,
+            "exportable": 70,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:42:26.791907+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 250000.00,
+            "south_m": 4685500,
+            "exportable": 86,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:42:42.195826+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 250000.00,
+            "south_m": 4685500,
+            "exportable": 27,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:42:55.721576+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 250000.00,
+            "south_m": 4685500,
+            "exportable": 41,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:43:10.5199+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 241270.21,
+            "south_m": 4685500,
+            "exportable": 33,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:43:22.097028+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 250000.00,
+            "south_m": 4685500,
+            "exportable": 25,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:43:35.201834+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 250000.00,
+            "south_m": 4685500,
+            "exportable": 48,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:43:52.01112+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 250000.00,
+            "south_m": 4685500,
+            "exportable": 77,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:44:05.064858+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 250000.00,
+            "south_m": 4685500,
+            "exportable": 118,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:44:19.434505+00:00"
+        },
+        {
+            "west_m": 278500,
+            "area_m2": 222804.90,
+            "south_m": 4685500,
+            "exportable": 71,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:44:31.439812+00:00"
+        },
+        {
+            "west_m": 279000,
+            "area_m2": 22372.54,
+            "south_m": 4685500,
+            "exportable": 4,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:44:47.510432+00:00"
+        },
+        {
+            "west_m": 269500,
+            "area_m2": 83679.28,
+            "south_m": 4686000,
+            "exportable": 41,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:45:03.042349+00:00"
+        },
+        {
+            "west_m": 270000,
+            "area_m2": 249328.68,
+            "south_m": 4686000,
+            "exportable": 99,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:45:15.120709+00:00"
+        },
+        {
+            "west_m": 270500,
+            "area_m2": 243543.15,
+            "south_m": 4686000,
+            "exportable": 118,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:45:29.249504+00:00"
+        },
+        {
+            "west_m": 271000,
+            "area_m2": 250000.00,
+            "south_m": 4686000,
+            "exportable": 122,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:45:41.067793+00:00"
+        },
+        {
+            "west_m": 271500,
+            "area_m2": 250000.00,
+            "south_m": 4686000,
+            "exportable": 102,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:45:55.914956+00:00"
+        },
+        {
+            "west_m": 272000,
+            "area_m2": 250000.00,
+            "south_m": 4686000,
+            "exportable": 107,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:46:09.580535+00:00"
+        },
+        {
+            "west_m": 272500,
+            "area_m2": 250000.00,
+            "south_m": 4686000,
+            "exportable": 88,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:46:24.698792+00:00"
+        },
+        {
+            "west_m": 273000,
+            "area_m2": 250000.00,
+            "south_m": 4686000,
+            "exportable": 53,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:46:41.580708+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 248298.36,
+            "south_m": 4686000,
+            "exportable": 36,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:46:57.954846+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 250000.00,
+            "south_m": 4686000,
+            "exportable": 84,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:47:11.521386+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 250000.00,
+            "south_m": 4686000,
+            "exportable": 70,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:47:28.551812+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 234423.06,
+            "south_m": 4686000,
+            "exportable": 52,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:47:40.881079+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 233765.23,
+            "south_m": 4686000,
+            "exportable": 30,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:47:58.340379+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 250000.00,
+            "south_m": 4686000,
+            "exportable": 56,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:48:11.615709+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 250000.00,
+            "south_m": 4686000,
+            "exportable": 47,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:48:27.351416+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 250000.00,
+            "south_m": 4686000,
+            "exportable": 32,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:48:42.303423+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 250000.00,
+            "south_m": 4686000,
+            "exportable": 30,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:48:54.850636+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 250000.00,
+            "south_m": 4686000,
+            "exportable": 90,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:49:12.061701+00:00"
+        },
+        {
+            "west_m": 278500,
+            "area_m2": 68815.21,
+            "south_m": 4686000,
+            "exportable": 14,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:49:24.66563+00:00"
+        },
+        {
+            "west_m": 269500,
+            "area_m2": 26472.07,
+            "south_m": 4686500,
+            "exportable": 4,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:49:37.337852+00:00"
+        },
+        {
+            "west_m": 270000,
+            "area_m2": 78885.44,
+            "south_m": 4686500,
+            "exportable": 3,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:49:52.611179+00:00"
+        },
+        {
+            "west_m": 270500,
+            "area_m2": 110388.44,
+            "south_m": 4686500,
+            "exportable": 55,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:50:06.936372+00:00"
+        },
+        {
+            "west_m": 271000,
+            "area_m2": 224593.20,
+            "south_m": 4686500,
+            "exportable": 49,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:50:21.873609+00:00"
+        },
+        {
+            "west_m": 271500,
+            "area_m2": 248003.55,
+            "south_m": 4686500,
+            "exportable": 30,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:50:34.378165+00:00"
+        },
+        {
+            "west_m": 272000,
+            "area_m2": 250000.00,
+            "south_m": 4686500,
+            "exportable": 35,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:50:46.136954+00:00"
+        },
+        {
+            "west_m": 272500,
+            "area_m2": 215220.64,
+            "south_m": 4686500,
+            "exportable": 2,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:50:59.277834+00:00"
+        },
+        {
+            "west_m": 273000,
+            "area_m2": 246897.40,
+            "south_m": 4686500,
+            "exportable": 11,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:51:13.391989+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 201835.94,
+            "south_m": 4686500,
+            "exportable": 9,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:51:30.63637+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 250000.00,
+            "south_m": 4686500,
+            "exportable": 80,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:52:05.101494+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 250000.00,
+            "south_m": 4686500,
+            "exportable": 101,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:52:17.681259+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 234076.48,
+            "south_m": 4686500,
+            "exportable": 42,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:52:32.296697+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 250000.00,
+            "south_m": 4686500,
+            "exportable": 103,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:52:44.729627+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 250000.00,
+            "south_m": 4686500,
+            "exportable": 33,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:52:57.939061+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 250000.00,
+            "south_m": 4686500,
+            "exportable": 82,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:53:11.64695+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 250000.00,
+            "south_m": 4686500,
+            "exportable": 22,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:53:26.536067+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 250000.00,
+            "south_m": 4686500,
+            "exportable": 40,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:53:42.848121+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 244154.49,
+            "south_m": 4686500,
+            "exportable": 28,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:53:56.821975+00:00"
+        },
+        {
+            "west_m": 278500,
+            "area_m2": 4779.90,
+            "south_m": 4686500,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:54:07.593936+00:00"
+        },
+        {
+            "west_m": 270500,
+            "area_m2": 114581.94,
+            "south_m": 4687000,
+            "exportable": 5,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:54:19.741414+00:00"
+        },
+        {
+            "west_m": 271000,
+            "area_m2": 250000.00,
+            "south_m": 4687000,
+            "exportable": 47,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:54:33.516901+00:00"
+        },
+        {
+            "west_m": 271500,
+            "area_m2": 233408.28,
+            "south_m": 4687000,
+            "exportable": 75,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:54:47.84712+00:00"
+        },
+        {
+            "west_m": 272000,
+            "area_m2": 242977.87,
+            "south_m": 4687000,
+            "exportable": 82,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:55:01.685942+00:00"
+        },
+        {
+            "west_m": 272500,
+            "area_m2": 250000.00,
+            "south_m": 4687000,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:55:17.284562+00:00"
+        },
+        {
+            "west_m": 273000,
+            "area_m2": 167287.93,
+            "south_m": 4687000,
+            "exportable": 1,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:55:31.172927+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 106152.74,
+            "south_m": 4687000,
+            "exportable": 23,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:55:44.770993+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 248214.80,
+            "south_m": 4687000,
+            "exportable": 101,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:55:56.916968+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 210801.05,
+            "south_m": 4687000,
+            "exportable": 71,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:56:09.523314+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 235601.43,
+            "south_m": 4687000,
+            "exportable": 2,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:56:21.615505+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 250000.00,
+            "south_m": 4687000,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:56:37.234654+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 250000.00,
+            "south_m": 4687000,
+            "exportable": 26,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:56:50.124144+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 250000.00,
+            "south_m": 4687000,
+            "exportable": 57,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:57:04.355313+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 250000.00,
+            "south_m": 4687000,
+            "exportable": 137,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:57:21.34904+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 250000.00,
+            "south_m": 4687000,
+            "exportable": 80,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:57:38.827181+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 250000.00,
+            "south_m": 4687000,
+            "exportable": 27,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:57:58.080216+00:00"
+        },
+        {
+            "west_m": 278500,
+            "area_m2": 14325.65,
+            "south_m": 4687000,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:58:14.056793+00:00"
+        },
+        {
+            "west_m": 270500,
+            "area_m2": 45874.88,
+            "south_m": 4687500,
+            "exportable": 2,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:58:27.011662+00:00"
+        },
+        {
+            "west_m": 271000,
+            "area_m2": 126415.15,
+            "south_m": 4687500,
+            "exportable": 18,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:58:43.506762+00:00"
+        },
+        {
+            "west_m": 271500,
+            "area_m2": 175240.53,
+            "south_m": 4687500,
+            "exportable": 50,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:59:00.025471+00:00"
+        },
+        {
+            "west_m": 272000,
+            "area_m2": 181840.86,
+            "south_m": 4687500,
+            "exportable": 45,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:59:20.871938+00:00"
+        },
+        {
+            "west_m": 272500,
+            "area_m2": 235561.86,
+            "south_m": 4687500,
+            "exportable": 24,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:59:34.111162+00:00"
+        },
+        {
+            "west_m": 273000,
+            "area_m2": 62835.39,
+            "south_m": 4687500,
+            "exportable": 1,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T02:59:47.8845+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 19087.35,
+            "south_m": 4687500,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:00:07.429096+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 239968.19,
+            "south_m": 4687500,
+            "exportable": 158,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:00:24.256291+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 243515.43,
+            "south_m": 4687500,
+            "exportable": 49,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:00:42.482705+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 250000.00,
+            "south_m": 4687500,
+            "exportable": 22,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:00:57.554965+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 243324.60,
+            "south_m": 4687500,
+            "exportable": 26,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:01:16.540603+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 245826.71,
+            "south_m": 4687500,
+            "exportable": 86,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:01:33.652275+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 244745.26,
+            "south_m": 4687500,
+            "exportable": 95,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:01:48.397343+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 250000.00,
+            "south_m": 4687500,
+            "exportable": 92,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:02:04.680075+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 250000.00,
+            "south_m": 4687500,
+            "exportable": 107,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:02:19.20528+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 250000.00,
+            "south_m": 4687500,
+            "exportable": 39,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:02:36.490126+00:00"
+        },
+        {
+            "west_m": 278500,
+            "area_m2": 12986.48,
+            "south_m": 4687500,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:02:54.490811+00:00"
+        },
+        {
+            "west_m": 271000,
+            "area_m2": 38791.85,
+            "south_m": 4688000,
+            "exportable": 8,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:03:09.898502+00:00"
+        },
+        {
+            "west_m": 271500,
+            "area_m2": 219201.34,
+            "south_m": 4688000,
+            "exportable": 76,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:03:23.329692+00:00"
+        },
+        {
+            "west_m": 272000,
+            "area_m2": 208503.14,
+            "south_m": 4688000,
+            "exportable": 53,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:03:40.429415+00:00"
+        },
+        {
+            "west_m": 272500,
+            "area_m2": 233168.35,
+            "south_m": 4688000,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:03:57.392352+00:00"
+        },
+        {
+            "west_m": 273000,
+            "area_m2": 58923.39,
+            "south_m": 4688000,
+            "exportable": 1,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:04:10.757625+00:00"
+        },
+        {
+            "west_m": 273500,
+            "area_m2": 80.32,
+            "south_m": 4688000,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:04:23.465786+00:00"
+        },
+        {
+            "west_m": 274000,
+            "area_m2": 42900.12,
+            "south_m": 4688000,
+            "exportable": 52,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:04:43.738349+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 183289.76,
+            "south_m": 4688000,
+            "exportable": 58,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:04:55.937318+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 243526.02,
+            "south_m": 4688000,
+            "exportable": 82,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:05:10.445055+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 247941.73,
+            "south_m": 4688000,
+            "exportable": 38,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:05:25.544998+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 243796.54,
+            "south_m": 4688000,
+            "exportable": 105,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:05:39.282477+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 244023.88,
+            "south_m": 4688000,
+            "exportable": 85,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:05:52.825938+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 250000.00,
+            "south_m": 4688000,
+            "exportable": 119,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:06:09.803211+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 250000.00,
+            "south_m": 4688000,
+            "exportable": 126,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:06:21.902568+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 228091.38,
+            "south_m": 4688000,
+            "exportable": 79,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:06:34.763745+00:00"
+        },
+        {
+            "west_m": 278500,
+            "area_m2": 1328.51,
+            "south_m": 4688000,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:06:52.562335+00:00"
+        },
+        {
+            "west_m": 271500,
+            "area_m2": 108681.70,
+            "south_m": 4688500,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:07:05.262427+00:00"
+        },
+        {
+            "west_m": 272000,
+            "area_m2": 156094.07,
+            "south_m": 4688500,
+            "exportable": 3,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:07:18.821065+00:00"
+        },
+        {
+            "west_m": 272500,
+            "area_m2": 5376.84,
+            "south_m": 4688500,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:07:30.297689+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 168138.47,
+            "south_m": 4688500,
+            "exportable": 7,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:07:44.730452+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 249540.69,
+            "south_m": 4688500,
+            "exportable": 37,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:12:06.942689+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 248032.41,
+            "south_m": 4688500,
+            "exportable": 100,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:07:58.61836+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 250000.00,
+            "south_m": 4688500,
+            "exportable": 111,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:08:13.627007+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 250000.00,
+            "south_m": 4688500,
+            "exportable": 54,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:08:33.665582+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 250000.00,
+            "south_m": 4688500,
+            "exportable": 83,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:08:51.984429+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 250000.00,
+            "south_m": 4688500,
+            "exportable": 125,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:09:11.09925+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 139396.68,
+            "south_m": 4688500,
+            "exportable": 32,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:09:24.89749+00:00"
+        },
+        {
+            "west_m": 274500,
+            "area_m2": 558.38,
+            "south_m": 4689000,
+            "exportable": 0,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:09:40.199666+00:00"
+        },
+        {
+            "west_m": 275000,
+            "area_m2": 41187.55,
+            "south_m": 4689000,
+            "exportable": 15,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:09:55.635996+00:00"
+        },
+        {
+            "west_m": 275500,
+            "area_m2": 94809.09,
+            "south_m": 4689000,
+            "exportable": 40,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:10:10.63023+00:00"
+        },
+        {
+            "west_m": 276000,
+            "area_m2": 127870.59,
+            "south_m": 4689000,
+            "exportable": 50,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:10:25.345659+00:00"
+        },
+        {
+            "west_m": 276500,
+            "area_m2": 148197.38,
+            "south_m": 4689000,
+            "exportable": 24,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:10:38.282256+00:00"
+        },
+        {
+            "west_m": 277000,
+            "area_m2": 132536.36,
+            "south_m": 4689000,
+            "exportable": 13,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:10:50.328852+00:00"
+        },
+        {
+            "west_m": 277500,
+            "area_m2": 101143.83,
+            "south_m": 4689000,
+            "exportable": 41,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:11:06.939825+00:00"
+        },
+        {
+            "west_m": 278000,
+            "area_m2": 8158.34,
+            "south_m": 4689000,
+            "exportable": 2,
+            "scan_count": 1,
+            "completed_at": "2026-11-24T03:11:19.471694+00:00"
+        }
+    ],
+    "exportable": {
+        "total": 21644,
+        "area_q10_m2": 140.47,
+        "area_q25_m2": 193.47,
+        "area_q75_m2": 384.31,
+        "area_q90_m2": 741.20,
+        "area_median_m2": 267.45,
+        "with_500m_cell": 21644
+    },
+    "area_groups": [
+        {
+            "total": 15,
+            "lower_m2": 0
+        },
+        {
+            "total": 2604,
+            "lower_m2": 50
+        },
+        {
+            "total": 15497,
+            "lower_m2": 150
+        },
+        {
+            "total": 3528,
+            "lower_m2": 500
+        }
+    ],
+    "grid_states": {
+        "scanned": 365
+    },
+    "model_revisions": [
+        "facebook/sam3@3c879f39826c281e95690f02c7821c4de09afae7"
+    ],
+    "events_by_action": {
         "reject": 81,
         "confirm": 32,
         "scan_insert": 21725
     },
-    "model_versions": [
-        "facebook/sam3@3c879f39826c281e95690f02c7821c4de09afae7"
-    ],
-    "baseline_by_area": [
-        {
-            "total": 1030,
-            "iou_50": 4,
-            "lower_m2": 0,
-            "overlapping": 307
-        },
-        {
-            "total": 12501,
-            "iou_50": 3255,
-            "lower_m2": 50,
-            "overlapping": 6518
-        },
-        {
-            "total": 12160,
-            "iou_50": 7653,
-            "lower_m2": 150,
-            "overlapping": 9960
-        },
-        {
-            "total": 1896,
-            "iou_50": 1459,
-            "lower_m2": 500,
-            "overlapping": 1851
-        }
-    ],
-    "baseline_sources": [
-        "Microsoft US Building Footprints v2"
-    ],
-    "detection_status": {
+    "detections_by_status": {
         "rejected": 81,
         "confirmed": 21644
-    },
-    "latest_detection_event": "2026-11-24T03:12:06.942689+00:00"
+    }
 }

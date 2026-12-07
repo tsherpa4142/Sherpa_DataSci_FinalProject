@@ -1,50 +1,122 @@
-"""Draw the paper's footprint comparison from the archived PostGIS counts."""
+"""Draw the report's maps and charts from the archived city-scan counts."""
 import argparse
+from datetime import datetime
 import json
+from math import ceil
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.collections import PatchCollection
+from matplotlib.colors import Normalize
+from matplotlib.patches import PathPatch
+from matplotlib.path import Path as PlotPath
+from matplotlib.ticker import MaxNLocator, MultipleLocator
+from pyproj import Transformer
+from shapely.geometry import box, shape
+from shapely.geometry.polygon import orient
+from shapely.ops import transform
 
-DOCS = Path(__file__).resolve().parents[2] / "docs"
+ROOT = Path(__file__).resolve().parents[2]
+DOCS = ROOT / "docs"
+BOUNDARY = ROOT / "frontend" / "public" / "city-boundary.geojson"
+BLUE = "#255779"
+METADATA = {"CreationDate": None, "ModDate": None}
+
+
+def city_boundary():
+    data = json.loads(BOUNDARY.read_text())
+    features = data["features"] if data["type"] == "FeatureCollection" else [data]
+    geometry = features[0]["geometry"]
+    project = Transformer.from_crs(4326, 32617, always_xy=True).transform
+    return transform(project, shape(geometry))
+
+
+def draw_grid(data, output):
+    city = city_boundary()
+    cells = data["cells"]
+    side = data["grid"]["size_m"]
+    west, south, east, north = city.bounds
+    patches, values = [], []
+    for row in cells:
+        x, y = row["west_m"], row["south_m"]
+        clipped = city.intersection(box(x, y, x + side, y + side))
+        parts = clipped.geoms if hasattr(clipped, "geoms") else (clipped,)
+        for part in parts:
+            if part.geom_type == "Polygon" and part.area > 0:
+                polygon = orient(part)
+                rings = (polygon.exterior, *polygon.interiors)
+                outline = PlotPath.make_compound_path(*(PlotPath(ring.coords, closed=True) for ring in rings))
+                patches.append(PathPatch(outline))
+                values.append(row["exportable"])
+
+    fig, ax = plt.subplots(figsize=(3.45, 3.3), layout="constrained")
+    upper = max(50, 50 * ceil(max(values) / 50))
+    layer = PatchCollection(patches, cmap="Blues", norm=Normalize(0, upper),
+                            edgecolor="#83919b", linewidth=0.3)
+    layer.set_array(values)
+    ax.add_collection(layer)
+    ax.set(xlim=(west - 100, east + 100), ylim=(south - 100, north + 100), aspect="equal")
+    ax.set_axis_off()
+    x0, y0 = west + 490, south + 230
+    ax.plot([x0, x0 + 1000], [y0, y0], color="#172c38", linewidth=1.4)
+    ax.text(x0 + 500, y0 + 340, "1 km", ha="center", va="bottom")
+    ax.annotate("N", xy=(east - 300, north - 220), xytext=(east - 300, north - 1100), ha="center",
+                va="top", arrowprops={"arrowstyle": "->", "linewidth": 0.8})
+    fig.colorbar(layer, ax=ax, orientation="horizontal", ticks=[i * upper / 4 for i in range(5)],
+                 fraction=0.08, pad=0.03, label="Exportable polygons per cell")
+    fig.savefig(output / "scan_grid.pdf", metadata=METADATA)
+    plt.close(fig)
+
+
+def draw_progress(data, output):
+    start = datetime.fromisoformat(data["grid"]["first_start"])
+    completions = sorted(datetime.fromisoformat(row["completed_at"])
+                         for row in data["cells"] if row["completed_at"])
+    elapsed = [(point - start).total_seconds() / 60 for point in completions]
+    fig, ax = plt.subplots(figsize=(3.45, 2.1), layout="constrained")
+    ax.step([0, *elapsed], range(len(elapsed) + 1), where="post", color=BLUE, linewidth=1.5)
+    ax.scatter([elapsed[-1]], [len(elapsed)], s=12, color=BLUE)
+    ax.set(xlabel="Minutes since earliest recorded start", ylabel="Completed cells",
+           xlim=(0, max(1, elapsed[-1]) * 1.05), ylim=(0, len(elapsed) * 1.08))
+    ax.xaxis.set_major_locator(MultipleLocator(30))
+    ax.yaxis.set_major_locator(MultipleLocator(100))
+    ax.grid(axis="y", color="#dce4e8")
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.savefig(output / "scan_progress.pdf", metadata=METADATA)
+    plt.close(fig)
+
+
+def draw_areas(data, output):
+    bands = data["area_groups"]
+    labels = ["<50", "50 to <150", "150 to <500", "≥500"]
+    counts = [band["total"] for band in bands]
+    fig, ax = plt.subplots(figsize=(3.45, 2.05), layout="constrained")
+    bars = ax.barh(labels, counts, color=BLUE, height=0.53)
+    ax.bar_label(bars, labels=[f"{count:,}" for count in counts], padding=3)
+    ax.invert_yaxis()
+    ax.set(xlabel="Exportable polygons", ylabel="Polygon area (m²)", xlim=(0, max(counts) * 1.23))
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=4, integer=True))
+    ax.set_axisbelow(True)
+    ax.grid(axis="x", color="#dce4e8")
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.savefig(output / "footprint_areas.pdf", metadata=METADATA)
+    plt.close(fig)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--counts", type=Path, default=DOCS / "report_counts.json")
-    parser.add_argument("--output", type=Path, default=DOCS / "footprint_agreement.pdf")
+    parser.add_argument("--output-dir", type=Path, default=DOCS)
     args = parser.parse_args()
-    bands = json.loads(args.counts.read_text())["baseline_by_area"]
-    if [r["lower_m2"] for r in bands] != [0, 50, 150, 500]:
-        raise ValueError("Expected four footprint area groups starting at 0, 50, 150 and 500 m².")
-
+    data = json.loads(args.counts.read_text())
+    args.output_dir.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.family": "serif", "font.size": 8, "pdf.fonttype": 42})
-    fig, ax = plt.subplots(figsize=(3.45, 2.0))
-    for y, row in enumerate(bands):
-        broad = 100 * row["overlapping"] / row["total"]
-        strict = 100 * row["iou_50"] / row["total"]
-        ax.plot([strict, broad], [y, y], color="0.70", linewidth=1.2, zorder=2)
-        ax.plot(strict, y, "o", color="#183e59", markersize=5,
-                label="IoU ≥ 0.50" if y == 0 else None)
-        ax.plot(broad, y, "s", markerfacecolor="white", markeredgecolor="#183e59",
-                markersize=4.5, label="Any area overlap" if y == 0 else None)
-
-    labels = ["<50", "50–<150", "150–<500", "≥500"]
-    ax.set_yticks(range(len(bands)), [f"{label} m²" for label in labels])
-    ax.set_ylim(len(bands) - 0.6, -0.45)
-    ax.set_xlim(-2, 102)
-    ax.set_xticks([0, 25, 50, 75, 100])
-    ax.set_xlabel("Share of Microsoft footprints in area group (%)")
-    ax.set_axisbelow(True)
-    ax.grid(axis="x", color="0.88", linewidth=0.6)
-    ax.spines[["top", "right", "left"]].set_visible(False)
-    ax.tick_params(axis="y", length=0)
-    ax.legend(loc="lower center", bbox_to_anchor=(0.48, 1.0), ncol=2,
-              frameon=False, handletextpad=0.2, columnspacing=1.1)
-    fig.subplots_adjust(left=0.24, right=0.95, top=0.80, bottom=0.27)
-    fig.savefig(args.output, metadata={"CreationDate": None, "ModDate": None})
-    plt.close(fig)
+    draw_grid(data, args.output_dir)
+    draw_progress(data, args.output_dir)
+    draw_areas(data, args.output_dir)
 
 
 if __name__ == "__main__":
