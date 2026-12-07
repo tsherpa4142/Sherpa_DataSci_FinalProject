@@ -1,0 +1,15 @@
+{
+  "name": "ann-arbor-footprints",
+  "private": true,
+  "scripts": {
+    "setup": "bash scripts/dev/setup.sh",
+    "dev": "bash scripts/dev/dev.sh",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix frontend test",
+    "test:backend": "bash scripts/dev/test-backend.sh",
+    "dev:model": "bash scripts/dev/dev-model.sh",
+    "db:start": ".venv/bin/python scripts/database/local_postgres.py start",
+    "db:stop": ".venv/bin/python scripts/database/local_postgres.py stop",
+    "db:status": ".venv/bin/python scripts/database/local_postgres.py status"
+  }
+}

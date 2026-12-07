@@ -1,0 +1,429 @@
+/*
+ * Styles for ArcGisGuidePage.
+ *
+ * Extends the shared docs shell (documentation.css) rather than restating it:
+ * .docs-page / .docs-topbar / .docs-content / .docs-card / .docs-api-table all
+ * come from there, so this file only adds what a step-by-step guide needs —
+ * numbered step cards, callouts, and the sticky progress rail.
+ *
+ * Matches the black visual system from index.css (Syne + DM Sans).
+ */
+
+/* ---- Two-column shell: steps + sticky checklist rail ---- */
+.arc-shell {
+  max-width: min(1180px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 40px;
+  align-items: start;
+}
+
+/* The rail costs more than it gives once it can no longer sit beside the
+   content, so it drops below the steps instead of squeezing them. */
+@media (max-width: 1100px) {
+  .arc-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    max-width: 820px;
+  }
+}
+
+/* ---- Hero ---- */
+.arc-hero {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 22px 24px;
+  margin-bottom: 34px;
+  border: 1px solid var(--card-border-strong);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(ellipse 70% 140% at 0% 0%, rgba(56, 189, 248, 0.1), transparent 60%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+.arc-hero-icon {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  background: linear-gradient(160deg, rgba(56, 189, 248, 0.2), rgba(56, 189, 248, 0.05));
+  color: var(--cyan);
+}
+
+.arc-hero-text {
+  min-width: 0;
+}
+
+.docs-content .arc-hero-text p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+.docs-content .arc-hero-text strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+/* Format / CRS / feature-class facts, so the essentials are readable without
+   working through the steps first. */
+.arc-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.arc-fact {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.arc-fact b {
+  font-family: var(--font-display, "Syne", sans-serif);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* ---- Step cards ---- */
+.arc-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 18px;
+  padding: 20px 22px 20px 18px;
+  margin-bottom: 16px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.012));
+  transition: border-color 0.25s var(--ease, ease), transform 0.25s var(--ease, ease);
+}
+
+.arc-step:hover {
+  border-color: var(--card-border-strong);
+  transform: translateY(-1px);
+}
+
+.arc-step-num {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  border: 1px solid var(--card-border-strong);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03));
+  font-family: var(--font-display, "Syne", sans-serif);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.arc-step-body {
+  min-width: 0;
+}
+
+.docs-content .arc-step h2 {
+  font-family: var(--font-display, "Syne", sans-serif);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  /* The shared .docs-content h2 rule adds a rule line and 56px of top margin,
+     which would break the card layout. */
+  margin: 2px 0 12px;
+  padding: 0;
+  border: none;
+}
+
+/* Sub-steps carry their own lettered counters: the card number is the step, so
+   a second run of 1./2./3. inside it read as a competing sequence. */
+.docs-content .arc-substeps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: substep;
+}
+
+.docs-content .arc-substeps li {
+  position: relative;
+  counter-increment: substep;
+  padding-left: 28px;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--muted);
+}
+
+.docs-content .arc-substeps li:last-child {
+  margin-bottom: 0;
+}
+
+.docs-content .arc-substeps li::before {
+  content: counter(substep, lower-alpha);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  color: var(--faint);
+}
+
+/* ---- Copyable code chip ---- */
+.arc-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 7px 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.115);
+  color: #c8c8c8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+  vertical-align: baseline;
+}
+
+.arc-copy:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--card-border-strong);
+  color: var(--text);
+}
+
+.arc-copy-hint {
+  font-family: var(--font-ui, "DM Sans", sans-serif);
+  font-size: 9.5px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+  transition: color 0.18s;
+}
+
+.arc-copy:hover .arc-copy-hint {
+  color: var(--muted);
+}
+
+.arc-copy.is-copied {
+  border-color: rgba(61, 214, 140, 0.45);
+  background: rgba(61, 214, 140, 0.12);
+  color: var(--ok);
+}
+
+.arc-copy.is-copied .arc-copy-hint {
+  color: var(--ok);
+}
+
+/* ---- Callouts ---- */
+.arc-callout {
+  display: grid;
+  grid-template-columns: 4px minmax(0, 1fr);
+  gap: 14px;
+  padding: 0;
+  margin-bottom: 12px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+}
+
+.arc-callout-bar {
+  background: var(--card-border-strong);
+}
+
+.arc-callout-text {
+  padding: 13px 16px 13px 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.arc-callout-text b {
+  display: block;
+  margin-bottom: 3px;
+  font-family: var(--font-display, "Syne", sans-serif);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.arc-callout.is-warn .arc-callout-bar {
+  background: var(--warn);
+}
+.arc-callout.is-warn {
+  background: rgba(240, 199, 94, 0.05);
+  border-color: rgba(240, 199, 94, 0.2);
+}
+
+.arc-callout.is-info .arc-callout-bar {
+  background: var(--cyan);
+}
+.arc-callout.is-info {
+  background: rgba(56, 189, 248, 0.045);
+  border-color: rgba(56, 189, 248, 0.18);
+}
+
+/* ---- Sticky checklist rail ---- */
+.arc-rail {
+  position: sticky;
+  top: 0;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 1100px) {
+  .arc-rail {
+    position: static;
+  }
+}
+
+.docs-content .arc-rail h2 {
+  font-family: var(--font-display, "Syne", sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 14px;
+  padding: 0;
+  border: none;
+}
+
+.arc-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.arc-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ok), rgba(61, 214, 140, 0.55));
+  transition: width 0.35s var(--ease-out, ease);
+}
+
+.arc-progress-label {
+  font-size: 11px;
+  color: var(--faint);
+  margin-bottom: 16px;
+}
+
+.arc-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 9px 10px;
+  margin-bottom: 2px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font: 400 13px/1.5 var(--font-ui, "DM Sans", sans-serif);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+
+.arc-check:hover {
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text);
+}
+
+.arc-check-box {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  margin-top: 1px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  border: 1.5px solid var(--card-border-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: transparent;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.arc-check.is-done .arc-check-box {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #06301c;
+}
+
+.arc-check.is-done .arc-check-label {
+  color: var(--faint);
+  text-decoration: line-through;
+  text-decoration-color: rgba(255, 255, 255, 0.25);
+}
+
+.docs-content .arc-rail-foot {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--card-border);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--faint);
+}
+
+/* ---- Section heading above the fields table ---- */
+.docs-content .arc-section-title {
+  font-family: var(--font-display, "Syne", sans-serif);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 34px 0 6px;
+  padding: 0;
+  border: none;
+}
+
+.docs-content .arc-section-sub {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-step,
+  .arc-progress-fill,
+  .arc-check,
+  .arc-copy {
+    transition: none;
+  }
+  .arc-step:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,96 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{graphicx,amsmath}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={Mapping Building Footprints in Ann Arbor from Aerial Imagery},
+  pdfauthor={Tseten Sherpa},pdfsubject={DATASCI 507 final project}}
+\begin{document}
+\title{Mapping Building Footprints in Ann Arbor from Aerial Imagery}
+\author{\IEEEauthorblockN{Tseten Sherpa}
+\IEEEauthorblockA{DATASCI 507, University of Michigan\\Ann Arbor, Michigan, USA}}
+\maketitle
+\begin{abstract}
+A Python pipeline used the pretrained SAM~3 model to trace roofs from aerial imagery across Ann Arbor, Michigan. The scan completed all 365 grid cells and left 21,644 polygons eligible for export. Of 27,587 Microsoft reference polygons, 18,636 (67.6\%) shared area with a project polygon and 12,371 (44.8\%) reached an intersection over union of at least 0.50. Only 4 of 1,030 reference polygons smaller than 50~m$^2$ met that threshold. The comparison locates disagreements between the two inventories. Estimating detection accuracy requires an independent set of reference outlines.
+\end{abstract}
+\begin{IEEEkeywords}
+building footprints, aerial imagery, instance segmentation, geographic information systems
+\end{IEEEkeywords}
+
+\section{Introduction}
+Building counts alone cannot show whether two maps mark the same roofs. A detached garage may appear in one inventory only, while both inventories may trace the same house with different outlines. This project asks how often roofs traced from aerial imagery in Ann Arbor overlap Microsoft's existing footprints and how that agreement changes with footprint size. The outlines follow visible roofs, which can extend beyond the walls.
+
+\subsection{Related work}
+Microsoft distributes building polygons extracted from aerial imagery, with state-level files that permit comparison at city scale~\cite{microsoft}. Heris \emph{et al.} converted an earlier U.S. footprint release into 30-m raster summaries. In comparisons with local records for Denver, Los Angeles County and New York City, they found that the source polygons often missed small buildings~\cite{heris}. Raster counts are useful for regional analysis, but two outlines can fall in the same raster cell without sharing much area. This study therefore compares individual polygons and reports results by footprint size.
+
+PolyWorld predicts building corners and uses a graph network to decide which corners form a polygon~\cite{zorzi}. The original Segment Anything Model (SAM) returns masks from prompts such as a point or a box~\cite{kirillov}. In overhead imagery, Ren \emph{et al.} found that results depended on the prompt and the type of object being segmented~\cite{ren}. For a citywide scan, supplying a point or box for each roof would require knowing its location beforehand.
+
+SAM~3 can find multiple instances from one short text prompt~\cite{carion}. That capability allows the scanner to search a crop for roof-like objects without a list of building locations. The analysis checks how often the outlines share any area and how often they meet a stricter overlap threshold.
+
+\section{Method}
+\subsection{Study area and inputs}
+The study used the 2025 Census TIGER/Line boundary for Ann Arbor, Michigan (GEOID 2603000)~\cite{census}. The scanner requests georeferenced RGB crops from the USGS NAIP Plus imagery service~\cite{usgs}. It includes National Agriculture Imagery Program photographs and other high-resolution orthoimagery. The review map displays Esri World Imagery, which can have a different acquisition date. The Michigan polygons from Microsoft's U.S. Building Footprints v2 release were clipped to the Census boundary~\cite{microsoft}.
+
+\subsection{From image crops to polygons}
+The Python worker loaded the pretrained \emph{facebook/sam3} checkpoint with Hugging Face Transformers~\cite{weights}. Detection records identify revision 3c879f39. For an RGB crop, the worker requests masks using four prompts (\emph{building}, \emph{roof}, \emph{warehouse} and \emph{structure}). It traces and simplifies each mask's outer contours with OpenCV, pools the polygons under one label and suppresses overlapping detections. The project used no local training labels.
+
+The scanner laid a 500-m grid over the city in UTM zone 17N (EPSG:32617). A 30-m margin around each crop supplied context across cell edges. A representative point assigned each roof to one cell, and the outline was clipped at the city boundary. This preserves roofs crossing internal grid lines. The local launcher defaults to a 768-pixel maximum side length, a score threshold of 0.18 and a mask threshold of 0.35. The database records the checkpoint but does not archive every setting or input tile.
+
+The pipeline filters by area, compactness and overlap, then stores the retained polygons in PostGIS in WGS~84. A city-grid scan assigns them the export status \emph{confirmed}. Reviewers can later reject, restore, merge or split polygons. Separate events record those changes.
+
+\subsection{Measuring agreement}
+The analysis compared intersecting polygons in UTM coordinates. For polygons $P$ and $Q$, intersection over union (IoU) is
+\begin{equation}
+ J(P,Q) = \frac{\operatorname{area}(P\cap Q)}
+                  {\operatorname{area}(P)+\operatorname{area}(Q)-\operatorname{area}(P\cap Q)}.
+\end{equation}
+Each polygon received its highest pairwise IoU, or zero if it shared no area with the other layer. The analysis counted polygons at two cutoffs, any positive area overlap and IoU of at least 0.50. Touching at an edge alone counted as zero. Each layer supplied its own denominator, and more than one polygon could share a counterpart. To examine size effects, the analysis repeated the counts for four groups defined by each Microsoft polygon's clipped area.
+
+\section{Results}
+\subsection{Scan coverage and review records}
+The scan finished on November 23, 2026, local time in Ann Arbor. All 365 grid cells recorded a completed pass. The database snapshot held 21,644 exportable polygons and 81 rejected detections. Its event history recorded 21,725 scan insertions, 32 explicit confirmations and 81 rejections~\cite{snapshot}. Reviewers can inspect a polygon without leaving a status event, so these records give a count of recorded decisions only.
+
+\begin{table}[t]
+\caption{Agreement using each layer as the denominator}
+\label{tab:agreement}
+\centering
+\begin{tabular}{lrrr}
+\hline
+Layer & Polygons & Any overlap & IoU $\geq$ 0.50 \\
+\hline
+Project   & 21,644 & 19,402 (89.6\%) & 12,380 (57.2\%) \\
+Microsoft & 27,587 & 18,636 (67.6\%) & 12,371 (44.8\%) \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Where the inventories diverge}
+Of the exportable polygons, 89.6\% shared area with a Microsoft footprint (Table~\ref{tab:agreement}). Looking from the Microsoft side, 8,951 polygons had no project overlap. In the other direction, 2,242 project polygons had no Microsoft overlap. One roof can be traced as one polygon in one inventory and several in the other, so neither difference gives a missing-building count.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{footprint_agreement.pdf}
+\caption{Agreement by Microsoft footprint area. From top to bottom, the groups contain 1,030, 12,501, 12,160 and 1,896 polygons. Each marker uses the number of Microsoft polygons in its own group as the denominator.}
+\label{fig:size}
+\end{figure}
+
+Agreement increased across the four size groups (Fig.~\ref{fig:size}). Below 50~m$^2$, 307 of 1,030 Microsoft polygons shared some area with the project layer and only four reached IoU 0.50. At or above 500~m$^2$, 1,851 of 1,896 shared area and 1,459 reached that threshold. In absolute terms, the 50 to under 150~m$^2$ group had the most Microsoft polygons with no overlap (5,983). That group offers a starting point for manual review.
+
+\subsection{Interpretation and limitations}
+Small outlines can have low IoU even when their edges are close. For identical square roofs of side $s$ and horizontal offset $d<s$, the IoU is $(s-d)/(s+d)$. A fixed offset takes away a larger share of the overlap for a smaller roof. Other possible sources of disagreement include missed detections, filtering, different image dates and boundary clipping. The two inventories alone cannot identify which explanation applies to a given roof or support estimates of precision and recall.
+
+\section{Conclusion}
+The citywide scan produced 21,644 exportable polygons. At IoU 0.50, agreement with Microsoft's outlines rose from 0.4\% below 50~m$^2$ to 77.0\% at or above 500~m$^2$. The comparison identifies where the maps disagree. To measure detection accuracy, a reviewer could sample image areas, trace every visible roof before looking at either inventory and compare both layers against those annotations.
+
+\begin{thebibliography}{00}
+\bibitem{microsoft} Microsoft, “US Building Footprints,” dataset repository. Accessed: Dec.~7, 2026. [Online]. Available: \url{https://github.com/microsoft/USBuildingFootprints}
+\bibitem{heris} M.~P. Heris, N.~L. Foks, K.~J. Bagstad, A. Troy, and Z.~H. Ancona, “A rasterized building footprint dataset for the United States,” \emph{Scientific Data}, vol.~7, Art.~207, 2020, \href{https://doi.org/10.1038/s41597-020-0542-3}{doi: 10.1038/s41597-020-0542-3}.
+\bibitem{zorzi} S. Zorzi, S. Bazrafkan, S. Habenschuss, and F. Fraundorfer, “PolyWorld: Polygonal building extraction with graph neural networks in satellite images,” in \emph{Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition}, 2022, pp.~1938--1947, \href{https://doi.org/10.1109/CVPR52688.2022.00189}{doi: 10.1109/CVPR52688.2022.00189}.
+\bibitem{kirillov} A. Kirillov \emph{et al.}, “Segment anything,” in \emph{Proc. IEEE/CVF Int. Conf. Computer Vision}, 2023, pp.~3992--4003, \href{https://doi.org/10.1109/ICCV51070.2023.00371}{doi: 10.1109/ICCV51070.2023.00371}.
+\bibitem{ren} S. Ren \emph{et al.}, “Segment anything, from space?” in \emph{Proc. IEEE/CVF Winter Conf. Applications of Computer Vision}, 2024, pp.~8340--8350, \href{https://doi.org/10.1109/WACV57701.2024.00817}{doi: 10.1109/WACV57701.2024.00817}.
+\bibitem{carion} N. Carion \emph{et al.}, “SAM 3: Segment anything with concepts,” in \emph{Proc. Int. Conf. Learning Representations}, 2026. [Online]. Available: \url{https://openreview.net/forum?id=r35clVtGzw}
+\bibitem{census} U.S. Census Bureau, Geography Division, “2025 TIGER/Line shapefiles: Places,” Michigan, 2025. Accessed: Dec.~7, 2026. [Online]. Available: \url{https://www.census.gov/cgi-bin/geo/shapefiles/index.php?layergroup=Places&year=2025}
+\bibitem{usgs} U.S. Geological Survey, “USGSNAIPPlus (ImageServer),” The National Map. Accessed: Dec.~7, 2026. [Online]. Available: \url{https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer}
+\bibitem{weights} Meta, “SAM 3,” model card and checkpoint, rev.~3c879f39. Accessed: Dec.~7, 2026. [Online]. Available: \href{https://huggingface.co/facebook/sam3/tree/3c879f39826c281e95690f02c7821c4de09afae7}{\nolinkurl{https://huggingface.co/facebook/sam3}}
+\bibitem{snapshot} T. Sherpa, “Ann Arbor building footprint study: Spatial query and aggregate counts,” project repository, tag submission-v1, 2026. [Online]. Available: \href{https://github.com/tsherpa4142/Sherpa_DataSci_FinalProject/tree/submission-v1/docs}{Class repository, submission-v1}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,501 @@
+/* Light tools sidebar + agent inside the SHERP workspace. */
+
+.tools-sidebar .card,
+.footprint-editor .card,
+.agent-panel .card {
+  background: var(--color-raised);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 0.85rem;
+  box-shadow: none;
+}
+
+.tools-sidebar .card:hover,
+.footprint-editor .card:hover {
+  border-color: var(--card-border-strong);
+}
+
+.tools-sidebar .card-title,
+.footprint-editor .card-title {
+  color: var(--color-ink);
+}
+
+.tools-sidebar .hint,
+.tools-sidebar .empty-state,
+.agent-panel .hint {
+  color: var(--color-muted);
+}
+
+.tools-sidebar .btn,
+.footprint-editor .btn,
+.agent-panel .btn {
+  border: 1px solid var(--color-signal);
+  background: transparent;
+  color: var(--color-signal);
+  width: 100%;
+}
+
+.tools-sidebar .btn:hover:not(:disabled),
+.footprint-editor .btn:hover:not(:disabled) {
+  background: #e4ede4;
+}
+
+.tools-sidebar .btn-scan,
+.tools-sidebar .btn.primary {
+  background: var(--color-accent);
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+  box-shadow: none;
+}
+
+.tools-sidebar .btn-scan:hover:not(:disabled) {
+  background: #cde84f;
+  filter: none;
+}
+
+.tools-sidebar .btn-erase {
+  background: #f4d4d8;
+  color: #7a1e28;
+  border-color: #a32c3a;
+  box-shadow: none;
+}
+
+.tools-sidebar .mode-tabs {
+  display: none;
+}
+
+.agent-panel .agent-header {
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-raised);
+  color: var(--color-ink);
+}
+
+.agent-panel .agent-header h2 {
+  font-size: 1.15rem;
+  color: var(--color-signal);
+}
+
+.agent-panel .sidebar-hide-btn {
+  color: var(--color-ink);
+  border-color: var(--color-line);
+}
+
+.footprint-editor .agent-header {
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-raised);
+  color: var(--color-ink);
+}
+
+.footprint-editor .agent-header h2 {
+  font-size: 1.1rem;
+  color: var(--color-signal);
+}
+
+.marketing-page .docs-page,
+.marketing-page .database-page,
+.marketing-page .arcgis-page {
+  position: static;
+  inset: unset;
+  z-index: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: auto;
+  overflow: visible;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  animation: none;
+}
+
+.marketing-page .docs-layout,
+.marketing-page .database-layout {
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4.5vw, 4rem);
+}
+
+.marketing-page .docs-toc {
+  background: var(--color-raised);
+  border: 1px solid var(--color-line);
+}
+
+.marketing-page .docs-article h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  color: var(--color-ink);
+}
+
+.marketing-page .toc-link.active {
+  color: var(--color-signal);
+  border-color: var(--color-accent);
+}
+
+.marketing-page .docs-page .btn,
+.marketing-page .database-page .button {
+  width: auto;
+}
+
+.marketing-page .docs-layout {
+  min-height: auto;
+  overflow: visible;
+}
+
+.marketing-page .docs-topbar {
+  background: var(--color-raised);
+  border-bottom: 1px solid var(--color-line);
+  backdrop-filter: none;
+  padding: 0.75rem clamp(1rem, 4.5vw, 4rem);
+  max-width: var(--content-width);
+  width: 100%;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.marketing-page .docs-topbar h1 {
+  color: var(--color-ink);
+  background: none;
+  -webkit-text-fill-color: unset;
+  font-size: 1.15rem;
+}
+
+.marketing-page .docs-toc a,
+.marketing-page .docs-toc button.toc-link {
+  color: var(--color-muted);
+}
+
+.marketing-page .docs-toc a:hover,
+.marketing-page .docs-toc button.toc-link:hover {
+  color: var(--color-ink);
+  background: #e4ede4;
+  border-left-color: var(--color-line);
+  transform: none;
+}
+
+.marketing-page .docs-toc a.active,
+.marketing-page .docs-toc button.toc-link.active {
+  color: var(--color-signal);
+  border-left-color: var(--color-accent);
+  background: #eef6e8;
+}
+
+.marketing-page .docs-toc-title {
+  color: var(--color-muted);
+}
+
+.marketing-page .docs-content {
+  background: transparent;
+  padding: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2rem) 3rem;
+}
+
+.marketing-page .docs-content h2,
+.marketing-page .docs-content h3 {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-line);
+}
+
+.marketing-page .docs-content p,
+.marketing-page .docs-content li {
+  color: var(--color-muted);
+}
+
+.marketing-page .docs-card {
+  background: var(--color-raised);
+  border: 1px solid var(--color-line);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+
+.marketing-page .docs-back-btn {
+  border: 1px solid var(--color-signal);
+  border-radius: var(--radius);
+  background: var(--color-raised);
+  color: var(--color-signal);
+  font-weight: 700;
+}
+
+.marketing-page .docs-back-btn:hover {
+  background: #e4ede4;
+  border-color: var(--color-signal);
+  transform: none;
+  box-shadow: none;
+}
+
+.marketing-page .docs-diagram {
+  background: #eef2ec;
+  color: var(--color-ink);
+}
+
+.marketing-page .codebase-guide input {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-raised);
+  color: var(--color-ink);
+}
+
+.marketing-page .docs-page .docs-loading {
+  color: var(--color-muted);
+}
+
+/* ---- Light workspace overrides (dark-era rules live in index.css) ---- */
+.sherp-workspace .tools-sidebar .card,
+.sherp-workspace .footprint-editor .card,
+.sherp-workspace .agent-panel .card {
+  background: var(--color-raised);
+  border: 1px solid var(--color-line);
+  box-shadow: none;
+}
+
+.sherp-workspace .tools-sidebar .card.accent {
+  background: linear-gradient(180deg, #eef6e8, var(--color-raised));
+  border-color: var(--color-signal);
+  box-shadow: none;
+}
+
+.sherp-workspace .tools-sidebar .mode-btn,
+.sherp-workspace .tools-sidebar .tool-rail-btn {
+  background: var(--color-raised);
+  border: 1px solid var(--color-line);
+  color: var(--color-ink);
+}
+
+.sherp-workspace .tools-sidebar .mode-btn:hover:not(:disabled):not(.active),
+.sherp-workspace .tools-sidebar .tool-rail-btn:hover:not(:disabled):not(.active) {
+  background: #e4ede4;
+  border-color: var(--color-signal);
+  color: var(--color-ink);
+  transform: none;
+  box-shadow: none;
+}
+
+.sherp-workspace .tools-sidebar .mode-btn.active,
+.sherp-workspace .tools-sidebar .tool-rail-btn.active {
+  background: var(--color-accent);
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+  box-shadow: none;
+  transform: none;
+}
+
+.sherp-workspace .tools-sidebar .circle-list {
+  background: var(--color-raised);
+  border-color: var(--color-line);
+}
+
+.sherp-workspace .tools-sidebar .circle-list li {
+  border-bottom-color: var(--color-line);
+  color: var(--color-muted);
+}
+
+.sherp-workspace .tools-sidebar .hint-callout {
+  background: #eef2ec;
+  border-color: var(--color-line);
+  color: var(--color-muted);
+}
+
+.sherp-workspace .tools-sidebar .coords.pill-meta {
+  background: var(--color-raised);
+  border-color: var(--color-line);
+}
+
+.sherp-workspace .tools-sidebar .select {
+  background-color: var(--color-raised);
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+
+.sherp-workspace .tools-sidebar .select:hover,
+.sherp-workspace .tools-sidebar .select:focus {
+  border-color: var(--color-signal);
+  box-shadow: 0 0 0 2px rgba(23, 84, 57, 0.2);
+}
+
+.sherp-workspace .tools-sidebar .range {
+  background: linear-gradient(90deg, var(--color-signal), #c8dfc0);
+}
+
+.sherp-workspace .tools-sidebar .btn:not(.btn-scan):not(.btn-erase):not(.btn-confirm):not(.btn-paint):not(.btn-reject) {
+  border: 1px solid var(--color-signal);
+  background: var(--color-raised);
+  color: var(--color-signal);
+}
+
+.sherp-workspace .tools-sidebar .btn-scan {
+  background: var(--color-accent);
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  box-shadow: none;
+}
+
+.sherp-workspace .tools-sidebar .btn-scan::after {
+  display: none;
+}
+
+.sherp-workspace .tools-sidebar .btn-erase {
+  background: #f4d4d8;
+  color: #7a1e28;
+  border: 1px solid #a32c3a;
+  box-shadow: none;
+}
+
+.sherp-workspace .footprint-editor-toggle[aria-expanded="true"] {
+  background: var(--color-accent);
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+.sherp-workspace .agent-panel .agent-input {
+  background: var(--color-raised);
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+
+.sherp-workspace .agent-panel .agent-input-wrap {
+  border-top-color: var(--color-line);
+}
+
+.sherp-workspace .agent-panel .agent-bubble.user {
+  background: #e4ede4;
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+
+.sherp-workspace .agent-panel .agent-bubble.assistant {
+  background: var(--color-raised);
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+
+.sherp-workspace .agent-panel .agent-bubble code {
+  background: #eef2ec;
+}
+
+.sherp-workspace .agent-panel .agent-suggestion-chip {
+  background: var(--color-raised);
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+
+.sherp-workspace .agent-panel .agent-suggestion-chip:hover {
+  background: #e4ede4;
+  border-color: var(--color-signal);
+}
+
+.sherp-workspace .agent-panel .mini-btn {
+  background: var(--color-raised);
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+
+.sherp-workspace .agent-panel .mini-btn.primary:not(:disabled) {
+  background: var(--color-accent);
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.sherp-workspace .agent-panel .agent-activity {
+  border-bottom-color: var(--color-line);
+}
+
+.sherp-workspace .agent-panel .agent-status-strip {
+  border-top-color: var(--color-line);
+  color: var(--color-signal);
+}
+
+.sherp-workspace .tools-sidebar .body::-webkit-scrollbar-thumb {
+  background: #b6c4b9;
+}
+
+/* Snappy panels: skip decorative motion and heavy shadows during map work. */
+.sherp-workspace .tools-sidebar .card,
+.sherp-workspace .agent-panel .card,
+.sherp-workspace .footprint-editor .card {
+  transition: border-color 0.1s ease;
+  box-shadow: none !important;
+}
+
+.sherp-workspace .card-title .dot {
+  animation: none;
+  box-shadow: none;
+}
+
+.sherp-workspace .tools-sidebar .mode-btn,
+.sherp-workspace .tools-sidebar .tool-rail-btn,
+.sherp-workspace .tools-sidebar .btn,
+.sherp-workspace .agent-panel .mini-btn {
+  transition:
+    color 0.1s ease,
+    background-color 0.1s ease,
+    border-color 0.1s ease;
+}
+
+.sherp-workspace .tools-sidebar .mode-btn:hover:not(:disabled):not(.active),
+.sherp-workspace .tools-sidebar .tool-rail-btn:hover:not(:disabled):not(.active) {
+  transform: none;
+}
+
+.sherp-workspace .tools-sidebar .btn:active,
+.sherp-workspace .agent-panel .mini-btn:active {
+  transform: none;
+}
+
+.sherp-workspace .map-wrap .leaflet-container {
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+.sherp-workspace .footprint-editor .agent-header {
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-raised);
+}
+
+.sherp-workspace .footprint-editor .sidebar-hide-btn {
+  color: var(--color-ink);
+  border-color: var(--color-line);
+  background: var(--color-raised);
+}
+
+.sherp-workspace .map-wrap .review-float {
+  background: #fcfcf7f2;
+  border: 1px solid #96a99c;
+  color: var(--color-ink);
+  box-shadow: 0 12px 32px #18291a2e;
+  backdrop-filter: blur(10px);
+}
+
+.sherp-workspace .map-wrap .review-float-top {
+  color: var(--color-ink);
+}
+
+.sherp-workspace .map-wrap .review-float-top span {
+  color: var(--color-signal);
+}
+
+.sherp-workspace .map-wrap .keys-legend.compact {
+  color: var(--color-muted);
+}
+
+.sherp-workspace .map-wrap .keys-legend kbd {
+  background: #eef2ec;
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+
+.sherp-workspace .map-wrap .api-banner {
+  background: #f4d4d8;
+  border: 1px solid #a32c3a;
+  color: #5c1019;
+  box-shadow: 0 12px 32px #18291a24;
+}
+
+.sherp-workspace .map-wrap .map-reopen-chip {
+  border: 1px solid #688373 !important;
+  background: #16261d !important;
+  color: #f5f7ed !important;
+  backdrop-filter: none;
+  box-shadow: 0 8px 20px #18291a3d;
+  border-radius: 3px;
+}
+
+.sherp-workspace .map-wrap .map-reopen-chip:hover {
+  background: #243d30 !important;
+  transform: none;
+}

@@ -1,0 +1,55 @@
+{
+    "project": {
+        "total": 21644,
+        "iou_50": 12380,
+        "overlapping": 19402
+    },
+    "grid_500m": {
+        "total": 365,
+        "scanned": 365,
+        "last_completion": "2026-11-24T03:12:06.942689+00:00",
+        "first_completion": "2026-11-24T01:10:11.979614+00:00"
+    },
+    "event_counts": {
+        "reject": 81,
+        "confirm": 32,
+        "scan_insert": 21725
+    },
+    "model_versions": [
+        "facebook/sam3@3c879f39826c281e95690f02c7821c4de09afae7"
+    ],
+    "baseline_by_area": [
+        {
+            "total": 1030,
+            "iou_50": 4,
+            "lower_m2": 0,
+            "overlapping": 307
+        },
+        {
+            "total": 12501,
+            "iou_50": 3255,
+            "lower_m2": 50,
+            "overlapping": 6518
+        },
+        {
+            "total": 12160,
+            "iou_50": 7653,
+            "lower_m2": 150,
+            "overlapping": 9960
+        },
+        {
+            "total": 1896,
+            "iou_50": 1459,
+            "lower_m2": 500,
+            "overlapping": 1851
+        }
+    ],
+    "baseline_sources": [
+        "Microsoft US Building Footprints v2"
+    ],
+    "detection_status": {
+        "rejected": 81,
+        "confirmed": 21644
+    },
+    "latest_detection_event": "2026-11-24T03:12:06.942689+00:00"
+}

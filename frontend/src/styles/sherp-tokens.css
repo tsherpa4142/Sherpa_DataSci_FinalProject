@@ -1,0 +1,16 @@
+/* Ann Arbor map UI design tokens (colors, spacing). */
+:root {
+  color-scheme: light;
+  --color-surface: #f5f5ef;
+  --color-raised: #ffffff;
+  --color-ink: #17241e;
+  --color-muted: #4f6157;
+  --color-signal: #175439;
+  --color-line: #b6c4b9;
+  --color-accent: #d8f360;
+  --color-chart: #14271f;
+  --font-display: "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "Avenir Next", "Segoe UI", sans-serif;
+  --font-data: "SFMono-Regular", Consolas, monospace;
+  --content-width: 76rem;
+}
