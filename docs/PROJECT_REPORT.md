@@ -25,7 +25,7 @@ The report uses the US Letter layout from the [IEEE conference template](https:/
 bash scripts/dev/export_project_report_pdf.sh
 ```
 
-The figures are already in the repository. To redraw them from the archived results, install Matplotlib, pyproj and Shapely in a Python environment and run the plotting script before rebuilding the report.
+The figures are already in the repository. The map and two charts use the archived scan results. The [position-shift simulation](offset_simulation.pdf) uses square footprints of 25, 100 and 400 m² and shifts them in 0.25 m steps to illustrate how intersection over union responds to an offset. To redraw the figures, install Matplotlib, pyproj and Shapely in a Python environment and run the plotting script before rebuilding the report.
 
 ```sh
 python3 -m pip install matplotlib pyproj shapely

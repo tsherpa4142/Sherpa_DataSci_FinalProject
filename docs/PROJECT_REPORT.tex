@@ -10,7 +10,7 @@
 \IEEEauthorblockA{DATASCI 507, University of Michigan\\Ann Arbor, Michigan, USA}}
 \maketitle
 \begin{abstract}
-A building map needs both a location and an outline for each roof. This project used Python and the pretrained SAM~3 checkpoint from Hugging Face to extract roof outlines from aerial imagery across Ann Arbor, Michigan. The pipeline prompted the model for building instances, turned masks into geographic polygons and stored the results in PostGIS. On November 23, 2026, the scan completed all 365 cells of a 500-m grid covering 75.83~km$^2$ inside the city boundary. The snapshot contained 21,644 exportable polygons and 81 rejected detections. The median exportable polygon covered 267.45~m$^2$. A map and two charts show where the polygons were retained, how the scan progressed and how the output varied by size. The results establish citywide processing coverage and describe the resulting inventory. Independent roof labels would be needed to measure how many buildings were detected and how accurately their outlines were drawn.
+A building map needs both a location and an outline for each roof. This project used Python and the pretrained SAM~3 checkpoint from Hugging Face to extract roof outlines from aerial imagery across Ann Arbor, Michigan. The pipeline prompted the model for building instances, turned masks into geographic polygons and stored the results in PostGIS. On November 23, 2026, the scan completed all 365 cells of a 500-m grid covering 75.83~km$^2$ inside the city boundary. The snapshot contained 21,644 exportable polygons and 81 rejected detections. The median exportable polygon covered 267.45~m$^2$. Three figures describe the scan output. A separate simulation shows how shifts in position reduce overlap for smaller footprints. The results establish citywide processing coverage and describe the resulting inventory. Independent roof labels would be needed to measure how many buildings were detected and how accurately their outlines were drawn.
 \end{abstract}
 \begin{IEEEkeywords}
 building footprints, aerial imagery, instance segmentation, SAM 3, geographic information systems
@@ -148,6 +148,16 @@ The small number of polygons below 50~m$^2$ deserves a closer look before someon
 \label{fig:areas}
 \end{figure}
 
+\subsection{Simulated effect of a position shift}
+To see how a position error alone affects a match, the simulation used synthetic square footprints with sides of 5, 10 and 20~m. For each size, Python shifted a copy horizontally from 0 to 6~m in 0.25-m steps and calculated polygon IoU. At a 2-m shift, the IoU values were 0.43, 0.67 and 0.82, respectively (Fig.~\ref{fig:offset}). The smallest square fell below an IoU threshold of 0.50 even though its shape was preserved. A validation study should report overlap by size because a fixed threshold can penalize small roofs more strongly for the same position error.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{offset_simulation.pdf}
+\caption{Simulated overlap of identical square footprints at different horizontal offsets. Areas are hypothetical. The horizontal line marks IoU 0.50.}
+\label{fig:offset}
+\end{figure}
+
 \section{Discussion}
 \subsection{What the layer can support}
 The scan turned a city-scale imagery service into a layer that can be inspected one outline at a time. A reviewer can compare a polygon with the imagery, record a decision and export updated geometry. The projected area and scan cell can also help decide what to review. For example, a sample drawn only from the darkest cells in Fig.~\ref{fig:grid} would mostly examine places where the model returned many polygons. A sample across high- and low-output cells would include places where roofs might have been missed.
@@ -168,9 +178,7 @@ Boundary quality deserves a separate check even for roofs the model finds. A roo
 If the project were extended to train a model, it would first need locally annotated imagery. Overlapping or nearby crops should stay together when making training and test splits, since the same roof could otherwise appear in both. The frozen-checkpoint run provides a starting configuration. Comparing it with a fine-tuned checkpoint under the same geographic and postprocessing rules would help separate training effects from changes elsewhere in the pipeline.
 
 \subsection{Reproducing the results}
-The repository includes the city boundary, the pinned model instructions, the Python processing code and the query that created the aggregate snapshot. The archived counts let a reader redraw the map and charts without obtaining imagery or weights. A fresh city scan needs the gated checkpoint, a PostGIS database and access to the imagery service. Fetching the same extent again can produce newer imagery. Recording image identifiers and a complete settings file for every run would make future comparisons easier to interpret.
-
-The repository supports two levels of reproduction. At the first level, a reader can inspect the archived counts, rebuild the three figures and compile the paper without a running database. At the second level, a reader can start the application, obtain the checkpoint and make another pass across the full city. Each step can be checked independently. For a first run, the script can scan three example locations near campus, downtown and the Old West Side. This gives the operator a way to check imagery requests, model output and map alignment before committing to the full grid.
+The repository includes the city boundary, pinned checkpoint instructions, the analysis query, its output and the plotting script. These files let a reader regenerate the figures and compile the paper without a running database. A fresh scan also needs the gated checkpoint, PostGIS and access to the imagery service. The script can start with three sample locations near campus, downtown and the Old West Side. Since the service may return newer imagery, a future run would benefit from recording the image identifiers and settings with each crop.
 
 \section{Conclusion}
 The pipeline processed all 365 cells of Ann Arbor's 500-m grid and produced 21,644 exportable roof polygons across 75.83~km$^2$ inside the Census boundary. The median polygon area was 267.45~m$^2$, and the middle half of the cells retained between 22 and 95 polygons. The result is an executable path from aerial imagery through SAM~3 inference, polygon construction and export, with records that show where the scan completed. An independent sample of traced roofs would allow the project to estimate how accurately and completely the layer represents the city.

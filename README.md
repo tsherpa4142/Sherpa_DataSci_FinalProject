@@ -18,7 +18,7 @@ The November 23, 2026 scan produced the following results. The [archived counts]
 | Rejected detections | 81 |
 | Median exportable polygon area | 267.45 m² |
 
-[Map of polygons by grid cell](docs/scan_grid.pdf) · [Scan progress](docs/scan_progress.pdf) · [Distribution of footprint areas](docs/footprint_areas.pdf)
+[Map of polygons by grid cell](docs/scan_grid.pdf) · [Scan progress](docs/scan_progress.pdf) · [Distribution of footprint areas](docs/footprint_areas.pdf) · [Position-shift simulation](docs/offset_simulation.pdf)
 
 The grid count measures where the scan completed. The polygon count measures what the pipeline retained. Estimating how many buildings it found or missed would require roofs traced independently from the imagery.
 
@@ -87,7 +87,7 @@ For a command-line export of the confirmed layer, run the following from the rep
 
 ## Reproduce the report
 
-The checked-in [figures and results](docs/PROJECT_REPORT.md) can be rebuilt from the archived JSON with Python, Matplotlib, pyproj and Shapely. The paper builds with pdfLaTeX and the IEEEtran class. Run these commands from the repository root after installing those dependencies.
+The checked-in [figures and results](docs/PROJECT_REPORT.md) can be rebuilt from the archived JSON with Python, Matplotlib, pyproj and Shapely. The same plotting script runs the position-shift simulation on hypothetical square footprints. The paper builds with pdfLaTeX and the IEEEtran class. Run these commands from the repository root after installing those dependencies.
 
 ```sh
 python3 scripts/data/plot_report.py

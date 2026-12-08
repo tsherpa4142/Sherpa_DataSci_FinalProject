@@ -1,4 +1,4 @@
-"""Draw the report's maps and charts from the archived city-scan counts."""
+"""Draw the report's archived scan figures and simulated overlap curves."""
 import argparse
 from datetime import datetime
 import json
@@ -15,6 +15,7 @@ from matplotlib.patches import PathPatch
 from matplotlib.path import Path as PlotPath
 from matplotlib.ticker import MaxNLocator, MultipleLocator
 from pyproj import Transformer
+from shapely.affinity import translate
 from shapely.geometry import box, shape
 from shapely.geometry.polygon import orient
 from shapely.ops import transform
@@ -110,8 +111,33 @@ def draw_areas(data, output):
     plt.close(fig)
 
 
+def draw_offset_simulation(output):
+    """Measure overlap between identical squares after horizontal shifts."""
+    offsets = [step / 4 for step in range(25)]
+    styles = [(5, "#95451f", ":"), (10, BLUE, "--"), (20, "#2e714e", "-")]
+    fig, ax = plt.subplots(figsize=(3.45, 1.96), layout="constrained")
+    for side, color, pattern in styles:
+        square = box(0, 0, side, side)
+        overlap = []
+        for offset in offsets:
+            shifted = translate(square, xoff=offset)
+            shared_area = square.intersection(shifted).area
+            overlap.append(shared_area / (2 * square.area - shared_area))
+        ax.plot(offsets, overlap, color=color, linestyle=pattern, linewidth=1.55, label=f"{side ** 2} m²")
+    ax.axhline(0.50, color="#606870", linestyle="-.", linewidth=0.8)
+    ax.text(0.22, 0.52, "IoU 0.50", color="#4a5259", fontsize=7)
+    ax.set(xlabel="Horizontal shift (m)", ylabel="Intersection over union", xlim=(0, 6), ylim=(0, 1.05))
+    ax.xaxis.set_major_locator(MultipleLocator(1))
+    ax.yaxis.set_major_locator(MultipleLocator(0.25))
+    ax.grid(axis="y", color="#dce4e8")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(loc="upper right", frameon=True, borderpad=0.2, labelspacing=0.25, ncol=3, columnspacing=0.7)
+    fig.savefig(output / "offset_simulation.pdf", metadata=METADATA)
+    plt.close(fig)
+
+
 def main():
-    """Read the archived JSON and write the three figures used by the paper."""
+    """Read the archived scan counts and generate all four report figures."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--counts", type=Path, default=DOCS / "report_counts.json")
     parser.add_argument("--output-dir", type=Path, default=DOCS)
@@ -122,6 +148,7 @@ def main():
     draw_grid(data, args.output_dir)
     draw_progress(data, args.output_dir)
     draw_areas(data, args.output_dir)
+    draw_offset_simulation(args.output_dir)
 
 
 if __name__ == "__main__":
