@@ -7,6 +7,7 @@ from fastapi import HTTPException
 SORTS = {"id": "d.id", "status": "d.review_status", "model": "d.model", "area_m2": "d.area_m2", "confidence": "d.confidence", "reviewed_at": "d.reviewed_at"}
 
 def page(con, *, limit=100, offset=0, status=None, bbox=None, ids=None, exact_id=None, sort="id", direction="asc"):
+    """Return a bounded page of footprint attributes with a count from the same snapshot."""
     where, args = [], []
     if status: where.append("d.review_status=%s"); args.append(status)
     if bbox:

@@ -95,7 +95,7 @@ def active_device() -> str:
 
 
 def load_sam3() -> bool:
-    # Load SAM 3 model and processor. Returns True on success.
+    """Load the locally installed checkpoint on first use and reuse it in this process."""
     global _model, _processor, _device, _dtype, _model_id
     if _model is not None:
         return True
@@ -1015,6 +1015,8 @@ def _prepare_mask(mask, img_w: int, img_h: int):
         arr = cv2.resize(arr, (img_w, img_h), interpolation=cv2.INTER_LINEAR)
         arr = (arr > 0.5).astype(np.uint8)
         mh, mw = arr.shape[0], arr.shape[1]
+    # Close small holes and join nearby foreground pixels before tracing
+    # outlines. This can also join adjacent roof segments.
     kernel = np.ones((3, 3), np.uint8)
     arr = cv2.morphologyEx(arr, cv2.MORPH_CLOSE, kernel)
     arr = cv2.dilate(arr, kernel)
@@ -1431,11 +1433,9 @@ def _filter_satellite_vehicle_like_false_positives(
 
 
 def run_detection(image_bytes: bytes, mode: str = "streetview") -> dict:
-    # Run SAM 3 detection on image. Returns dict compatible with DetectionResult:
-    # { image_width, image_height, detections, processing_time_s }
-
     # mode: "streetview" for door detection, "satellite" for building detection.
     # Satellite: one downscaled pass by default; set SAM3_SAT_TILING=1 for overlapping tiles.
+    """Run the configured mode and return detections in source-image pixel coordinates."""
     if not load_sam3():
         raise RuntimeError("SAM 3 model not loaded")
 

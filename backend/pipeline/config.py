@@ -62,6 +62,7 @@ ALLOW_LOCAL_DATABASE = False
 
 
 def is_managed_local_database(url: str) -> bool:
+    """Match the app-owned socket settings before allowing local writes."""
     return DATABASE_MODE == "local" and url == LOCAL_DATABASE_URL
 
 

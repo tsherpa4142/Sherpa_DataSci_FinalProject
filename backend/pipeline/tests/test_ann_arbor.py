@@ -82,6 +82,29 @@ def test_scan_lease_and_dedup_review_exports(con, monkeypatch):
     assert len(split.json()["ids"]) == 2
 
 
+def test_boundary_failure_releases_the_scan_lease(con, monkeypatch):
+    city_scan.seed()
+    cell = city_scan.claim()
+
+    def missing_boundary():
+        raise ValueError("City boundary missing.")
+
+    monkeypatch.setattr(geo, "boundary", missing_boundary)
+    with pytest.raises(ValueError, match="City boundary missing"):
+        city_scan.finish(cell)
+
+    state = con.execute(
+        "SELECT state, lease, scan_count, last_error FROM scan_grid_cell WHERE cell_id=%s",
+        (cell["cell_id"],),
+    ).fetchone()
+    assert state == {
+        "state": "failed",
+        "lease": None,
+        "scan_count": 0,
+        "last_error": "City boundary missing.",
+    }
+
+
 def test_new_grid_preserves_earlier_cell_sizes(con, monkeypatch):
     old_id, x, y, size, geom = next(geo.scan_cells(geo.boundary(), size_m=200))
     con.execute(

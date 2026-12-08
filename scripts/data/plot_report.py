@@ -27,6 +27,7 @@ METADATA = {"CreationDate": None, "ModDate": None}
 
 
 def city_boundary():
+    """Project the checked-in city boundary to the same meter grid as the scan."""
     data = json.loads(BOUNDARY.read_text())
     features = data["features"] if data["type"] == "FeatureCollection" else [data]
     geometry = features[0]["geometry"]
@@ -35,6 +36,7 @@ def city_boundary():
 
 
 def draw_grid(data, output):
+    """Draw clipped cells with a color scale based on retained polygon counts."""
     city = city_boundary()
     cells = data["cells"]
     side = data["grid"]["size_m"]
@@ -72,6 +74,7 @@ def draw_grid(data, output):
 
 
 def draw_progress(data, output):
+    """Plot cumulative database completions against elapsed job time."""
     start = datetime.fromisoformat(data["grid"]["first_start"])
     completions = sorted(datetime.fromisoformat(row["completed_at"])
                          for row in data["cells"] if row["completed_at"])
@@ -90,6 +93,7 @@ def draw_progress(data, output):
 
 
 def draw_areas(data, output):
+    """Plot the number of exportable geometries in each measured area band."""
     bands = data["area_groups"]
     labels = ["<50", "50 to <150", "150 to <500", "≥500"]
     counts = [band["total"] for band in bands]
@@ -107,6 +111,7 @@ def draw_areas(data, output):
 
 
 def main():
+    """Read the archived JSON and write the three figures used by the paper."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--counts", type=Path, default=DOCS / "report_counts.json")
     parser.add_argument("--output-dir", type=Path, default=DOCS)

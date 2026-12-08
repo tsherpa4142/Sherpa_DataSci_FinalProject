@@ -21,6 +21,7 @@ from migrate_database import apply_migrations
 
 
 def postgres_bin():
+    """Find PostgreSQL binaries whose installation also includes PostGIS."""
     override = os.environ.get("PG_BIN_DIR")
     if override:
         candidates = [Path(override).expanduser()]
@@ -50,10 +51,12 @@ def postgres_bin():
 
 
 def pgctl(binary, *args, **kwargs):
+    """Send a service command to the app-owned local PostgreSQL cluster."""
     return subprocess.run([binary / "pg_ctl", "-D", config.LOCAL_DB_DIR / "data", *args], **kwargs)
 
 
 def start(binary):
+    """Start the private socket, apply migrations and seed the grid if needed."""
     data = config.LOCAL_DB_DIR / "data"
     socket = config.LOCAL_DB_SOCKET
     socket.mkdir(mode=0o700, exist_ok=True)
@@ -88,6 +91,7 @@ def start(binary):
 
 
 def main():
+    """Serialize local database commands with a lock shared by app launchers."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["start", "status", "stop"])
     action = parser.parse_args().action

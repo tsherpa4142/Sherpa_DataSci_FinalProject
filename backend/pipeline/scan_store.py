@@ -22,11 +22,8 @@ import db
 # Allowed review states for a detection row. Exported for API validation and stats bucketing.
 REVIEW_STATUSES = ("pending", "confirmed", "rejected")
 
-# Coordinate transformers: WGS84 (degrees, what we store) ↔ each area's metric CRS
-# (meters, for area/IoU). Built lazily per area and cached, not fixed at import
-# time like a single-area app can get away with — ann_arbor and Ann Arbor need
-# different UTM zones (EPSG:32617 vs EPSG:32617), and this module is now
-# imported once for every area, not once for one fixed place.
+# Store outlines in WGS 84 and measure distances, areas and overlap in the
+# study area's projected CRS. Cache both transforms by area.
 _transformer_cache: dict[str, tuple] = {}
 
 

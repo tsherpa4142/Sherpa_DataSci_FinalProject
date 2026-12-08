@@ -1,6 +1,9 @@
 """Tests for db.friendly_db_error and DATABASE_URL startup warnings."""
 from __future__ import annotations
 
+import pytest
+
+import config
 import db
 
 
@@ -55,7 +58,12 @@ def test_database_url_startup_warning_ok_pooler_ref_user():
     assert warn is None
 
 
-def test_database_url_startup_warning_missing():
+@pytest.mark.parametrize(
+    ("mode", "setting"),
+    [("local", "DATABASE_URL"), ("supabase", "SUPABASE_DB_URL")],
+)
+def test_database_url_startup_warning_missing(monkeypatch, mode, setting):
+    monkeypatch.setattr(config, "DATABASE_MODE", mode)
     warn = db.database_url_startup_warning("")
     assert warn is not None
-    assert "SUPABASE_DB_URL is not set" in warn
+    assert f"{setting} is not set" in warn

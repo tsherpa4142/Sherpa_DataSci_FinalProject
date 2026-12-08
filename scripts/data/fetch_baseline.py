@@ -27,6 +27,7 @@ MAX_DOWNLOAD = 500_000_000
 
 
 def download(path):
+    """Check the archive size before replacing the cached download."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with requests.get(config.MICROSOFT_BASELINE_URL, stream=True, timeout=60) as response:
         response.raise_for_status()
@@ -45,6 +46,7 @@ def download(path):
 
 
 def clip(archive, city):
+    """Stream candidate features and yield unique polygons clipped to the city."""
     extent = city.bounds
     prepared = prep(city)
     seen = set()
@@ -73,6 +75,7 @@ def clip(archive, city):
 
 
 def upload(features):
+    """Insert new reference footprints without duplicating previously loaded IDs."""
     with db.connect() as conn, conn.transaction(), conn.cursor() as cur:
         cur.executemany(
             "INSERT INTO baseline_footprint (footprint_id, source, geom) "
@@ -82,6 +85,7 @@ def upload(features):
 
 
 def main():
+    """Prepare the optional reference layer and load it into PostGIS when requested."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, default=ROOT / ".runtime" / "michigan-buildings.zip")
     parser.add_argument("--output", type=Path, default=config.REFERENCE_DIR / "ms_footprints.geojson")

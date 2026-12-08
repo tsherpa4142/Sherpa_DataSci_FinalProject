@@ -10,10 +10,12 @@ CREDENTIAL = re.compile(rb"(?:gh[pousr]_[A-Za-z0-9]{25,}|github_pat_[A-Za-z0-9_]
 
 
 def git(*args):
+    """Run a read-only Git command and return its output as bytes."""
     return check_output(["git", *args])
 
 
 def main():
+    """Inspect blobs reachable from local refs and report any disallowed artifacts."""
     bad = []
     checked = 0
     for line in git("rev-list", "--objects", "--all").decode().splitlines():

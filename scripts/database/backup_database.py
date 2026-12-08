@@ -18,6 +18,7 @@ import config
 
 
 def main():
+    """Write a PostgreSQL archive of the configured Ann Arbor database."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()

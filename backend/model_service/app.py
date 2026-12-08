@@ -15,6 +15,7 @@ INFERENCE_LOCK = threading.Lock()
 
 
 def checkpoint():
+    """Resolve the configured checkpoint directory when its model config exists."""
     raw = os.getenv("SAM3_MODEL_DIR", "").strip()
     path = Path(raw).expanduser() if raw else None
     return path if path and path.is_dir() and (path / "config.json").is_file() else None
@@ -22,6 +23,7 @@ def checkpoint():
 
 @app.get("/health")
 def health():
+    """Report checkpoint and device status without loading the model weights."""
     device = "unknown"
     model_loaded = False
     try:
@@ -43,6 +45,7 @@ def health():
 @app.post("/detect")
 def detect(file: UploadFile = File(...), mode: str = Query("satellite", pattern="^(satellite|streetview)$"),
            engine: str = Query("sam3", pattern="^sam3$")):
+    """Validate the upload and serialize inference through the shared model."""
     if not checkpoint():
         raise HTTPException(503, "Set SAM3_MODEL_DIR to an approved, locally installed SAM 3 model snapshot.")
     if not file.content_type or not file.content_type.startswith("image/"):
@@ -52,6 +55,7 @@ def detect(file: UploadFile = File(...), mode: str = Query("satellite", pattern=
         raise HTTPException(413, "The image is empty or too large.")
     try:
         from sam3_service import run_detection
+        # The model instance and device settings are shared across requests.
         with INFERENCE_LOCK:
             return {**run_detection(image, mode=mode), "engine": engine}
     except ImportError as exc:

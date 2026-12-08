@@ -850,6 +850,7 @@ def detection_table(
     ids: str | None = None, exact_id: int | None = Query(default=None, ge=1),
     sort: str = "id", direction: str = "asc",
 ) -> dict:
+    """Validate viewport, selection and sort filters before reading footprint attributes."""
     if sort not in attribute_table.SORTS or direction not in ("asc", "desc"):
         raise HTTPException(400, "Unsupported sort column or direction")
     if status and status not in scan_store.REVIEW_STATUSES:
@@ -1197,8 +1198,8 @@ class ImportConfirmedIn(BaseModel):
 
     ``collection`` must match Download JSON / GPKG export shape
     (FeatureCollection with det_id, model, scores, geometry, …).
-    ``mode`` is merge (upsert by global det_id) or overwrite (replace all detections).
-    ``confirm_overwrite`` must be true when mode is overwrite — prevents accidental wipes.
+    ``mode`` is merge (upsert by global det_id) or overwrite (initialize an empty detections table).
+    ``confirm_overwrite`` acknowledges overwrite mode, which requires an empty detections table.
     """
 
     collection: dict
@@ -1208,11 +1209,13 @@ class ImportConfirmedIn(BaseModel):
 
 
 class ImportCheckIn(BaseModel):
+    """Detection IDs whose revisions the client needs before a merge."""
     ids: list[int] = Field(max_length=100000)
 
 
 @app.post("/api/detections/import-check", dependencies=SENSITIVE_READ)
 def import_revision_check(body: ImportCheckIn) -> dict:
+    """Read current revisions for existing IDs so a stale import can be rejected."""
     if any(i < 1 for i in body.ids): raise HTTPException(400, "IDs must be positive")
     with scan_store.connect() as con:
         rows = con.execute("SELECT id, xmin::text AS revision FROM detection WHERE id=ANY(%s)", (body.ids,)).fetchall()
@@ -1234,7 +1237,7 @@ def import_confirmed(body: ImportConfirmedIn, actor: str = Depends(_actor_from_h
     if body.mode == "overwrite" and not body.confirm_overwrite:
         raise HTTPException(
             400,
-            'overwrite requires confirm_overwrite=true — this deletes all detections',
+            'overwrite requires confirm_overwrite=true and an empty detections table',
         )
     features = body.collection.get("features") if isinstance(body.collection, dict) else None
     api_security.check_import_size(len(features) if isinstance(features, list) else 0)
@@ -2925,11 +2928,13 @@ def grid_community_clear(cell_id: str, scope: str = "all") -> dict:
 
 
 class PaintLaterIn(BaseModel):
+    """Map coordinates for a footprint a reviewer wants to draw later."""
     lat: float = Field(ge=-90, le=90, allow_inf_nan=False)
     lng: float = Field(ge=-180, le=180, allow_inf_nan=False)
 
 
 class PaintLaterResultIn(BaseModel):
+    """Outcome of processing a saved point, with either a detection ID or an error."""
     detection_id: int | None = None
     error: str | None = None
 
@@ -3107,6 +3112,7 @@ app.include_router(agent_router)
 
 @app.get("/api/city-grid")
 def get_city_grid(scanned_only: bool = False) -> dict:
+    """Return grid geometries and progress from one database snapshot."""
     clause = " AND scan_count > 0" if scanned_only else ""
     with db.connect() as con, con.transaction():
         con.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
@@ -3128,12 +3134,14 @@ def get_city_grid(scanned_only: bool = False) -> dict:
 
 @app.get("/api/city-grid/progress")
 def get_city_progress() -> dict:
+    """Return scan totals without sending the cell geometries."""
     with db.connect() as con:
         return city_scan.progress(con)
 
 
 @app.get("/api/baseline")
 def get_baseline() -> dict:
+    """Return the optional reference footprint layer with its source labels."""
     with db.connect() as con:
         rows = con.execute(
             "SELECT footprint_id, source, ST_AsGeoJSON(geom) AS geometry FROM baseline_footprint ORDER BY footprint_id"
@@ -3146,6 +3154,7 @@ def get_baseline() -> dict:
 
 @app.get("/api/reference")
 def get_reference() -> dict:
+    """Return the local review strata, or an empty layer when none are configured."""
     if not config.REFERENCE_STRATA_PATH.is_file():
         return {"type": "FeatureCollection", "features": []}
     return json.loads(config.REFERENCE_STRATA_PATH.read_text())
@@ -3177,6 +3186,7 @@ def _baseline_differences(con, *, missing_from_baseline: bool, limit: int | None
 
 @app.get("/api/qa/candidate-missing")
 def candidate_missing() -> dict:
+    """Return confirmed outlines without a matching reference footprint."""
     with db.connect() as con:
         rows = _baseline_differences(con, missing_from_baseline=True)
     return _difference_features(rows)
@@ -3184,6 +3194,7 @@ def candidate_missing() -> dict:
 
 @app.get("/api/qa/baseline-gaps")
 def baseline_gaps() -> dict:
+    """Return reference outlines without a matching active detection."""
     with db.connect() as con:
         rows = _baseline_differences(con, missing_from_baseline=False)
     return _difference_features(rows)
@@ -3197,11 +3208,13 @@ def _difference_features(rows) -> dict:
 
 
 class ViewportCellIn(BaseModel):
+    """Map extent in west, south, east and north order."""
     bbox: tuple[float, float, float, float]
 
 
 @app.post("/api/city-grid/scan-next", dependencies=EXPENSIVE)
 def scan_view_cell(body: ViewportCellIn) -> dict:
+    """Claim and scan one available cell intersecting the current viewport."""
     west, south, east, north = body.bbox
     if not (-180 <= west < east <= 180 and -90 <= south < north <= 90):
         raise HTTPException(422, "Invalid viewport.")
@@ -3245,12 +3258,14 @@ def submit_scan_grid_job() -> dict:
 
 
 class SplitFootprintIn(BaseModel):
+    """A two-point cut in map coordinates and an optional edit revision."""
     line: tuple[tuple[float, float], tuple[float, float]]
     expected_revision: str | None = None
 
 
 @app.post("/api/detections/{det_id}/split", dependencies=PROTECTED)
 def split_footprint(det_id: int, body: SplitFootprintIn, actor: str = Depends(_actor_from_header)) -> dict:
+    """Split one active footprint in metric coordinates and record the edit."""
     from shapely.geometry import LineString
     from shapely.ops import split, transform
 
@@ -3300,6 +3315,7 @@ def split_footprint(det_id: int, body: SplitFootprintIn, actor: str = Depends(_a
 
 @app.get("/api/qa/duplicate-pairs")
 def duplicate_pairs(bbox: str = Query(max_length=130), limit: int = Query(20, ge=1, le=100)) -> list:
+    """Rank overlapping active outlines by metric intersection over union."""
     try:
         west, south, east, north = (float(value) for value in bbox.split(","))
     except ValueError as exc:
@@ -3330,6 +3346,7 @@ def duplicate_pairs(bbox: str = Query(max_length=130), limit: int = Query(20, ge
 @app.post("/api/entrances/detect", dependencies=[Depends(api_security.require_api_key_strict),
     Depends(api_security.rate_limit_scan), Depends(api_security.limit_request_body)])
 async def detect_entrances(request: Request) -> dict:
+    """Send a validated street-level image to the worker for entrance detection."""
     from starlette.concurrency import run_in_threadpool
 
     media_type = request.headers.get("content-type", "").split(";", 1)[0].lower()

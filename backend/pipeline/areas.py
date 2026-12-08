@@ -14,6 +14,7 @@ import config
 
 @dataclass(frozen=True)
 class Area:
+    """Storage, projection and map defaults for one study area."""
     slug: str
     label: str
     schema: str
@@ -54,10 +55,12 @@ AREAS = {
 
 
 def current_area() -> Area:
+    """Return the configured Ann Arbor study area."""
     return AREAS[DEFAULT_AREA]
 
 
 async def resolve_area(x_cv_area: str = Header(default=DEFAULT_AREA, alias="X-CV-Area")) -> Area:
+    """Resolve the request header against the supported study area."""
     if x_cv_area.strip().lower() != DEFAULT_AREA:
         raise HTTPException(404, "Unknown study area")
     return current_area()

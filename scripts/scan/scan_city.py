@@ -20,6 +20,7 @@ SAMPLES = {"campus": (42.2768, -83.7382), "downtown": (42.2809, -83.7485), "resi
 
 
 def sample_cells():
+    """Map example locations to the same grid IDs used by the database."""
     size = config.GRID_CELL_M
     for lat, lon in SAMPLES.values():
         x, y = geo.TO_METRIC(lon, lat)
@@ -27,6 +28,7 @@ def sample_cells():
 
 
 def main():
+    """Scan the selected cells at the configured rate and print progress as JSON."""
     parser = argparse.ArgumentParser(description=__doc__)
     scope = parser.add_mutually_exclusive_group(required=True)
     scope.add_argument("--seed-only", action="store_true")
@@ -59,6 +61,8 @@ def main():
         cell_id = None if choose_next else next(cells, None)
         if not choose_next and not cell_id:
             break
+        # Use a monotonic clock so a system clock adjustment cannot change
+        # the spacing of requests to the imagery service.
         time.sleep(max(0, next_start - time.monotonic()))
         cell = city_scan.claim(cell_id, rescan=args.rescan, excluded=skipped, gaps_only=args.baseline_gaps)
         if cell is None:

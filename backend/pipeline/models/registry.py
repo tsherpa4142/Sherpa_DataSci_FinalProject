@@ -25,6 +25,7 @@ if os.getenv("ENABLE_SAMPOLYBUILD") == "1" and _sam_poly_url:
 
 
 def model_version(name: str) -> str | None:
+    """Return the configured checkpoint revision for scan provenance."""
     if name == "sam3":
         return config.SAM3_MODEL_VERSION or None
     if name == "sampolybuild":

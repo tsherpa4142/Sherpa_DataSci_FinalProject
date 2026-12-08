@@ -8,6 +8,7 @@ import json
 import math
 from typing import Any, Literal
 
+from psycopg import sql
 from shapely.geometry import shape
 
 import db
@@ -165,9 +166,9 @@ def import_confirmed_detections(
 ) -> dict:
     """Import atomically, retaining every replaced row's previous state in history.
 
-    Overwrite is only safe for an empty database. A GeoJSON export is NOT a full
-    backup: it lacks rejected buildings, review history and household identities.
-    Never use it to wipe a live research database.
+    Overwrite mode initializes an empty table. Merge matches existing rows by
+    detection ID and records their previous state. A full database backup is
+    required to restore the review history and other research tables.
     """
     from scan_store import record_event
 
@@ -191,27 +192,33 @@ def import_confirmed_detections(
             existing_ids = [r["id"] for r in con.execute("SELECT id FROM detection WHERE id=ANY(%s)",(explicit,)).fetchall()]
             attribute_table.guard(con, existing_ids, expected_revisions)
         existing_scans = {int(r["id"]) for r in con.execute("SELECT id FROM scanned_area").fetchall()}
-        # Reserve above ALL explicit IDs first, including those later in the file.
-        # Never move the sequence backwards (retired IDs must not be reused).
-        seq = con.execute(
-            "SELECT pg_get_serial_sequence('detection', 'id')"
-        ).fetchone()[0]
-        if seq:
-            sch, name = seq.split(".", 1) if "." in seq else ("public", seq)
-            seq_row = con.execute(
-                "SELECT last_value, is_called FROM pg_sequences"
-                " WHERE schemaname=%s AND sequencename=%s",
-                (sch, name),
+        # Reserve generated IDs before processing either kind of row. An
+        # explicit ID near the end of the file can otherwise collide with an
+        # earlier generated ID.
+        sequence = con.execute(
+            "SELECT ns.nspname, seq.relname FROM pg_class seq"
+            " JOIN pg_namespace ns ON ns.oid = seq.relnamespace"
+            " WHERE seq.oid = pg_get_serial_sequence('detection', 'id')::regclass"
+        ).fetchone()
+        if sequence:
+            # Read the sequence relation itself. The catalog view does not
+            # expose is_called, which distinguishes a reserved value from one
+            # that nextval will still return.
+            state = con.execute(
+                sql.SQL("SELECT last_value, is_called FROM {}").format(
+                    sql.Identifier(sequence["nspname"], sequence["relname"])
+                )
             ).fetchone()
-            next_cur = int(seq_row["last_value"])
-            if seq_row["is_called"]:
-                next_cur += 1
-            max_id = int(
-                con.execute("SELECT COALESCE(MAX(id), 0) FROM detection").fetchone()[0]
-            )
-            need_next = max(next_cur, max_id + 1, max(explicit, default=0) + 1)
-            if need_next > next_cur:
-                con.execute("SELECT setval(%s::regclass, %s, true)", (seq, need_next - 1))
+            reserved_through = state["last_value"] if state["is_called"] else state["last_value"] - 1
+            largest_id = con.execute(
+                "SELECT COALESCE(MAX(id), 0) AS id FROM detection"
+            ).fetchone()["id"]
+            required_through = max(largest_id, max(explicit, default=0))
+            if required_through > reserved_through:
+                con.execute(
+                    "SELECT setval(pg_get_serial_sequence('detection', 'id')::regclass, %s, true)",
+                    (required_through,),
+                )
         for row in rows:
             det_id = row["det_id"]
             before = None

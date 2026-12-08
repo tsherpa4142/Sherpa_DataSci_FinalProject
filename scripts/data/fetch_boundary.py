@@ -22,6 +22,7 @@ import config
 
 
 def main():
+    """Extract the Census place polygon by GEOID and write the map boundary."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, default=ROOT / ".runtime" / "tiger2025-michigan-places.zip")
     args = parser.parse_args()

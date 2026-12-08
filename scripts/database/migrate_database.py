@@ -14,6 +14,7 @@ import config
 
 
 def main():
+    """Validate the configured connection and apply pending schema migrations."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project-ref", help="Unused when DATABASE_MODE=local (default for this project)")
     args = parser.parse_args()
@@ -25,6 +26,7 @@ def main():
 
 
 def apply_migrations(url):
+    """Apply migration files once and initialize the dedicated study schema."""
     local = config.is_managed_local_database(url)
     if not local:
         config.require_dedicated_project(url)

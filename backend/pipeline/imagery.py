@@ -17,6 +17,9 @@ import config
 
 
 def fetch_scan_image(bbox, size):
+    """Fetch the requested WGS 84 crop and verify its dimensions and image content."""
+    # Keep the service from changing the extent to fit the raster. Georeferencing
+    # uses the same bounds and dimensions requested here.
     response = requests.get(config.SCAN_IMAGERY_URL, params={
         "bbox": ",".join(map(str, bbox)),
         "bboxSR": "4326", "imageSR": "4326",

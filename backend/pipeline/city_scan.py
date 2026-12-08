@@ -16,6 +16,7 @@ import scan_store
 
 
 def seed():
+    """Insert missing cells for the configured grid size and preserve scan progress."""
     cells = list(geo.scan_cells(geo.boundary()))
     with db.connect() as con, con.transaction():
         con.execute("SELECT pg_advisory_xact_lock(23527406)")
@@ -34,8 +35,11 @@ def _json_geom(geom):
 
 
 def claim(cell_id=None, *, rescan=False, excluded=None, bbox=None, gaps_only=False):
+    """Lease the next matching cell, or return None when no cell is available."""
     if rescan and not (cell_id or gaps_only):
         raise ValueError("A rescan requires an explicit cell ID.")
+    # Skip locked cells so another worker can claim work immediately. An
+    # expired lease can be reclaimed after an interrupted scan.
     lease = uuid.uuid4()
     viewport = list(bbox) if bbox is not None else [None] * 4
     with db.connect() as con, con.transaction():
@@ -73,18 +77,21 @@ def claim(cell_id=None, *, rescan=False, excluded=None, bbox=None, gaps_only=Fal
 
 
 def finish(cell, *, model_name="sam3", prepared=None):
-    from review_api import ScanIn, _run_model
-    from imagery import fetch_scan_image
-
-    x, y, size = cell["west_m"], cell["south_m"], cell["size_m"]
-    owner = (x, y, x + size, y + size)
-    size_pad = config.GRID_CONTEXT_M
-    padded = box(x - size_pad, y - size_pad, x + size + size_pad, y + size + size_pad)
-    city = geo.boundary()
-    coverage = transform(geo.TO_WGS, box(*owner)).intersection(city)
-    bounds, dimensions = geo.imagery_window(transform(geo.TO_WGS, padded).bounds)
+    """Process a leased cell and commit detections and coverage in one transaction."""
     lease = cell["lease"]
     try:
+        from review_api import ScanIn, _run_model
+        from imagery import fetch_scan_image
+
+        x, y, size = cell["west_m"], cell["south_m"], cell["size_m"]
+        owner = (x, y, x + size, y + size)
+        # Padding gives the model context across cell edges. The original
+        # square still determines coverage and which cell owns each detection.
+        size_pad = config.GRID_CONTEXT_M
+        padded = box(x - size_pad, y - size_pad, x + size + size_pad, y + size + size_pad)
+        city = geo.boundary()
+        coverage = transform(geo.TO_WGS, box(*owner)).intersection(city)
+        bounds, dimensions = geo.imagery_window(transform(geo.TO_WGS, padded).bounds)
         version = models.model_version(model_name)
         if not version:
             raise RuntimeError("Set the configured model version before scanning city cells.")
@@ -93,6 +100,8 @@ def finish(cell, *, model_name="sam3", prepared=None):
             prepared = _run_model(model_name, tile, ScanIn(bbox=list(bounds), model=model_name))["features"]
         features = list(geo.clip_features(prepared, city, owner))
         with db.connect() as con, con.transaction():
+            # Inference runs outside the transaction. Recheck the lease under
+            # lock before persisting output in case a worker reclaimed it.
             held = con.execute(
                 "SELECT 1 FROM scan_grid_cell WHERE cell_id=%s AND state='running' AND lease=%s FOR UPDATE",
                 (cell["cell_id"], lease),
@@ -187,6 +196,7 @@ def scan_remaining(*, model_name="sam3", on_cell=None, stop_after_consecutive_fa
 
 
 def progress(con):
+    """Summarize coverage for the configured grid size, including empty completed cells."""
     row = con.execute(
         """SELECT count(*) AS total, count(*) FILTER (WHERE scan_count > 0) AS scanned,
                   count(*) FILTER (WHERE state='running') AS running,

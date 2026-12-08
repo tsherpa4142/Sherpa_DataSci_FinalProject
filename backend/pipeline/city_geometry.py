@@ -36,6 +36,7 @@ def _load(path, version):
 
 
 def boundary(path=None):
+    """Load the city polygon and refresh the cache if the boundary file changes."""
     path = path or config.CITY_BOUNDARY_PATH
     if not path.exists():
         raise ValueError("City boundary missing. Run scripts/data/fetch_boundary.py first.")
@@ -43,6 +44,7 @@ def boundary(path=None):
 
 
 def scan_cells(city, size_m=None):
+    """Yield stable grid IDs, metric origins and clipped WGS 84 polygons."""
     size = size_m or config.GRID_CELL_M
     if not 50 <= size <= 500:
         raise ValueError("GRID_CELL_M must be between 50 and 500.")
@@ -58,7 +60,7 @@ def scan_cells(city, size_m=None):
 
 
 def imagery_window(bbox):
-    """Pad both sides to 160 m and preserve the exact WGS84 pixel aspect."""
+    """Fit the requested extent to raster limits and return matching bounds and size."""
     west, south, east, north = bbox
     lng, lat = (west + east) / 2, (south + north) / 2
     delta = 0.001
@@ -83,10 +85,13 @@ def clip_features(features, city, owner=None):
         geom = make_valid(shape(feature["geometry"]))
         metric = transform(TO_METRIC, geom)
         if owner is not None:
+            # Half-open edges give a point on a shared boundary just one owner.
             center = metric.representative_point()
             x1, y1, x2, y2 = owner
             if not (x1 <= center.x < x2 and y1 <= center.y < y2):
                 continue
+        # Simplifying a clipped boundary can put vertices outside the city.
+        # Intersect again before transforming back to WGS 84.
         clipped = metric.intersection(scope).simplify(config.POLYGON_SIMPLIFY_M, preserve_topology=True).intersection(scope)
         parts = polygons(clipped)
         if parts:

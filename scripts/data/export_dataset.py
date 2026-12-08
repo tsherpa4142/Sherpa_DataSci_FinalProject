@@ -21,6 +21,7 @@ from review_api import _confirmed_export_records
 
 
 def main():
+    """Query one review status and write dated files in the three supported GIS formats."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--status", choices=["all", "confirmed", "pending", "rejected"], default="confirmed")
     parser.add_argument("--output", type=Path, default=ROOT / "exports")

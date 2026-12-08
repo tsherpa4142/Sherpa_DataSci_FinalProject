@@ -6,7 +6,6 @@ from __future__ import annotations
 
 import threading
 from typing import cast
-from urllib.parse import urlparse
 
 import psycopg
 from psycopg.conninfo import conninfo_to_dict
@@ -28,8 +27,7 @@ GEOM_READ_EDITED = "ST_AsGeoJSON(edited_geom) AS edited_geometry"
 # because a handful of legacy rows only get caught here.
 GEOM_WRITE = "ST_MakeValid(ST_SetSRID(ST_GeomFromGeoJSON(%s), 4326))"
 
-# Short connect timeout so a bad SUPABASE_DB_URL fails the health probe quickly
-# instead of hanging the UI for tens of seconds across pooler IPs.
+# Bound the startup probe when a database endpoint is unreachable.
 CONNECT_TIMEOUT_S = 8
 
 
@@ -41,7 +39,7 @@ def friendly_db_error(exc: BaseException) -> str:
     floods the sidebar with "password authentication failed" spam. Callers still
     log the full exception server-side.
     """
-    text = str(exc) or exc.__class__.__name__
+    text = str(exc).strip() or exc.__class__.__name__
     low = text.lower()
     if "password authentication failed" in low:
         return (
@@ -49,8 +47,6 @@ def friendly_db_error(exc: BaseException) -> str:
             "run npm run db:start, then npm run dev."
         )
     if "tenant/user" in low and "not found" in low:
-        # Do not suggest switching to local Postgres here: work saved there is
-        # invisible to the other reviewer and has to be merged back by hand.
         return (
             "Database tenant or user not found. For this project use DATABASE_MODE=local "
             "and npm run db:start."
@@ -78,16 +74,22 @@ def friendly_db_error(exc: BaseException) -> str:
 
 
 def database_url_startup_warning(url: str | None = None) -> str | None:
-    """Return a boot-time warning when DATABASE_URL is missing or misconfigured."""
+    """Check missing or malformed connection settings without opening a connection."""
     raw = (url if url is not None else config.DATABASE_URL) or ""
-    if not raw:
-        return (
-            "[review_api] DATABASE_URL is not set — use DATABASE_MODE=local and npm run db:start."
-        )
+    if not raw.strip():
+        if config.DATABASE_MODE == "supabase":
+            return "[review_api] SUPABASE_DB_URL is not set for DATABASE_MODE=supabase."
+        return "[review_api] DATABASE_URL is not set. Run npm run db:start for local mode."
     try:
-        parsed = urlparse(raw)
-    except Exception:  # noqa: BLE001
+        params = conninfo_to_dict(raw)
+    except psycopg.ProgrammingError:
         return "[review_api] DATABASE_URL could not be parsed."
+
+    # The shared pooler needs the project reference in the role name to route
+    # the connection. A direct connection uses its project-specific hostname.
+    host = params.get("host", "").lower()
+    if host.endswith(".pooler.supabase.com") and params.get("user", "") in ("", "postgres"):
+        return "[review_api] Use the pooler username postgres.<project-ref> from the connection settings."
     return None
 
 
