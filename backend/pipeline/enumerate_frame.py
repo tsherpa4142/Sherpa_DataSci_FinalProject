@@ -20,8 +20,8 @@ from pyproj import Transformer
 import config
 import db
 
-# Drop an MS footprint when its metric IoU with any confirmed detection exceeds this.
-MS_OVERLAP_IOU = 0.15
+# Prefer confirmed outlines when a reference polygon overlaps them.
+REFERENCE_OVERLAP_IOU = 0.15
 # Written once on frame_build. The first rebuild after this change permutes
 # existing household numbers so three neighboring houses are not 100, 101, 102.
 # Later rebuilds see the note and keep every number that was already issued.
@@ -86,32 +86,38 @@ def _iou(a, b) -> float:
     return inter / (a.area + b.area - inter)
 
 
-def _ms_without_confirmed(ms: gpd.GeoDataFrame, confirmed: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
-    """Keep Microsoft footprints that do not substantially overlap any confirmed building."""
-    if confirmed.empty:
-        return ms.copy()
+def _reference_without_confirmed(reference: gpd.GeoDataFrame, confirmed: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    """Keep reference outlines with no substantial overlap with a confirmed footprint."""
+    if reference.empty or confirmed.empty:
+        return reference.copy()
     to_metric = Transformer.from_crs(config.WGS84, config.METRIC_CRS, always_xy=True).transform
     conf_m = [shp_transform(to_metric, g) for g in confirmed.geometry]
     tree = STRtree(conf_m)
     keep = []
-    for geom in ms.geometry:
+    for geom in reference.geometry:
         gm = shp_transform(to_metric, geom)
         hits = tree.query(gm)
         overlaps = False
         for j in hits:
             other = conf_m[int(j)]
-            if gm.centroid.within(other) or other.centroid.within(gm) or _iou(gm, other) >= MS_OVERLAP_IOU:
+            if gm.centroid.within(other) or other.centroid.within(gm) or _iou(gm, other) >= REFERENCE_OVERLAP_IOU:
                 overlaps = True
                 break
         keep.append(not overlaps)
-    return ms.loc[keep].copy()
+    return reference.loc[keep].copy()
 
 
 def main() -> None:
     """CLI entry: build and export the stratified household sampling frame."""
-    ms = gpd.read_file(config.REFERENCE_DIR / "ms_footprints.geojson")[["geometry"]].copy()
-    ms["source"] = "ms_buildings"
-    ms["candidate_id"] = None
+    reference_path = config.REFERENCE_DIR / config.REFERENCE_FOOTPRINT_FILENAME
+    reference = (
+        gpd.read_file(reference_path)[["geometry"]].copy()
+        if reference_path.is_file()
+        else gpd.GeoDataFrame(geometry=[], crs=config.WGS84)
+    )
+    # Keep the stored source code so existing sampling frames retain their identities.
+    reference["source"] = "ms_buildings"
+    reference["candidate_id"] = None
 
     detections = _confirmed_detections()
     candidates = _confirmed_candidates()
@@ -125,18 +131,20 @@ def main() -> None:
         columns=["geometry", "candidate_id", "source"], geometry="geometry", crs=config.WGS84
     )
 
-    ms_keep = _ms_without_confirmed(ms, confirmed)
+    reference_keep = _reference_without_confirmed(reference, confirmed)
     print(
         f"confirmed detections: {len(detections):,} | "
         f"legacy candidates: {len(candidates):,} | "
-        f"MS kept (no overlap): {len(ms_keep):,} / {len(ms):,}"
+        f"Reference outlines kept: {len(reference_keep):,} / {len(reference):,}"
     )
 
     parts = []
     if len(confirmed):
         parts.append(confirmed[["geometry", "source", "candidate_id"]])
-    if len(ms_keep):
-        parts.append(ms_keep[["geometry", "source", "candidate_id"]])
+    if len(reference_keep):
+        parts.append(reference_keep[["geometry", "source", "candidate_id"]])
+    if not parts:
+        raise ValueError("Confirm a detection or load a reference layer before rebuilding the frame.")
     frame = gpd.GeoDataFrame(pd.concat(parts, ignore_index=True), crs=config.WGS84)
 
     cent = frame.to_crs(config.METRIC_CRS).geometry.centroid.to_crs(config.WGS84)
@@ -164,6 +172,7 @@ def main() -> None:
     for source, n in frame["source"].value_counts().items():
         print(f"  {source}: {n:,}")
 
+    config.EXPORT_DIR.mkdir(parents=True, exist_ok=True)
     _write_db(frame, added, removed)
 
     import areas
@@ -190,8 +199,8 @@ def _frame_key(source: str, candidate_id, lng: float, lat: float) -> str:
     a different house after the next rebuild. The key below describes *what the
     row is*, so ids can be carried forward instead of reassigned.
 
-    Microsoft leftovers have no id of their own; their centroid rounded to seven
-    decimals (about a centimetre) is unique in practice and stable across runs.
+    Reference-only rows use rounded centroid coordinates to keep their keys
+    stable across successive frame builds.
     """
     if source == "confirmed_detection" and not pd.isna(candidate_id):
         return f"det:{int(candidate_id)}"

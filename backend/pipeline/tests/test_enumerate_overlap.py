@@ -1,4 +1,4 @@
-"""Frame overlap helpers — MS kept only when it does not overlap confirmed."""
+"""Frame overlap helpers for optional reference polygons."""
 from __future__ import annotations
 
 
@@ -21,15 +21,15 @@ def _iou(a, b) -> float:
     return inter / (a.area + b.area - inter)
 
 
-def test_ms_overlap_iou_threshold_matches_enumerate():
-    """Confirmed wins over MS when IoU >= 0.15 (enumerate_frame.MS_OVERLAP_IOU)."""
-    from enumerate_frame import MS_OVERLAP_IOU
+def test_reference_overlap_iou_threshold_matches_enumerate():
+    """Confirmed footprints take precedence when IoU >= 0.15 (enumerate_frame.REFERENCE_OVERLAP_IOU)."""
+    from enumerate_frame import REFERENCE_OVERLAP_IOU
 
     conf = _to_metric(shape(square_poly(-83.75, 42.24, 0.0002)))
-    ms_overlap = _to_metric(shape(square_poly(-83.75 + 0.00005, 42.24, 0.0002)))
-    ms_far = _to_metric(shape(square_poly(-83.78, 42.27, 0.0002)))
-    assert _iou(conf, ms_overlap) >= MS_OVERLAP_IOU
-    assert _iou(conf, ms_far) < MS_OVERLAP_IOU
+    reference_overlap = _to_metric(shape(square_poly(-83.75 + 0.00005, 42.24, 0.0002)))
+    reference_far = _to_metric(shape(square_poly(-83.78, 42.27, 0.0002)))
+    assert _iou(conf, reference_overlap) >= REFERENCE_OVERLAP_IOU
+    assert _iou(conf, reference_far) < REFERENCE_OVERLAP_IOU
 
 
 def test_centroid_containment_counts_as_overlap():

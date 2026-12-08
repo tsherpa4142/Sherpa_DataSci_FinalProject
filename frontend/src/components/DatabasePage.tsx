@@ -566,8 +566,8 @@ export default function DatabasePage({ onClose, onAfterGdbDownload, initialSecti
             </h2>
             <p>
               Stratified sampling frame in PostGIS (<code>household</code> +{" "}
-              <code>frame_build</code>), built from confirmed detections, Microsoft footprints, and
-              legacy candidates. Rebuild after large QA passes.
+              <code>frame_build</code>), built from confirmed detections and reviewed candidates.
+              A supplied reference layer can add unmatched outlines. Rebuild after large review passes.
             </p>
 
             <div className="db-frame-status">

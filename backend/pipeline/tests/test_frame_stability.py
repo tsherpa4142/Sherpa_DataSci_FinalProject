@@ -100,7 +100,7 @@ def test_new_neighbors_are_not_numbered_in_latitude_order():
     assert by_lat != sorted(by_lat)
 
 
-def test_microsoft_rows_key_off_their_centroid():
+def test_reference_rows_key_off_their_centroid():
     from enumerate_frame import assign_stable_ids
 
     rows = _frame([("ms_buildings", None, -83.7512345, 42.2487654, "outside_reference")])
@@ -111,6 +111,23 @@ def test_microsoft_rows_key_off_their_centroid():
     again, added, removed = assign_stable_ids(rows, previous)
     assert (added, removed) == (0, 0)
     assert again["household_id"].iloc[0] == previous["ms:-83.7512345,42.2487654"]
+
+
+def test_frame_rebuild_works_without_a_reference_file(con, tmp_path, monkeypatch):
+    import config
+    import enumerate_frame
+    from helpers import insert_detection, square_poly
+
+    monkeypatch.setattr(config, "EXPORT_DIR", tmp_path / "exports")
+    monkeypatch.setattr(config, "FRONTEND_DATA_DIR", tmp_path / "map-data")
+    monkeypatch.setattr(config, "REFERENCE_STRATA_PATH", tmp_path / "strata.geojson")
+
+    detection = insert_detection(con, geom=square_poly(-83.75, 42.24), status="confirmed")
+    enumerate_frame.main()
+
+    row = con.execute("SELECT detection_id, source FROM household").fetchone()
+    assert row == {"detection_id": detection, "source": "confirmed_detection"}
+    assert (config.EXPORT_DIR / "households.geojson").is_file()
 
 
 def test_owner_shuffle_runs_once_and_rebuild_keeps_ids(con, monkeypatch):

@@ -15,6 +15,7 @@ function num(n: number | null | undefined): string {
 
 export default function CoveragePanel({ stats, onRefresh, refreshing }: CoveragePanelProps) {
   const pct = stats?.pct_scanned ?? null;
+  const unmatched = stats?.candidate_missing;
 
   return (
     <section className="card">
@@ -54,10 +55,11 @@ export default function CoveragePanel({ stats, onRefresh, refreshing }: Coverage
         </div>
       </dl>
 
-      <p className="hint" style={{ margin: "10px 0 0" }}>
-        <strong>{num(stats?.candidate_missing)}</strong> confirmed buildings are missing from the
-        Microsoft footprint layer.
-      </p>
+      {unmatched != null && (
+        <p className="hint" style={{ margin: "10px 0 0" }}>
+          <strong>{num(unmatched)}</strong> confirmed outlines have no match in the reference layer.
+        </p>
+      )}
 
       {stats?.light !== false && (
         <button

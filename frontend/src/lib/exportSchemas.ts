@@ -55,12 +55,12 @@ export const HOUSEHOLDS_SCHEMA: SchemaField[] = [
   {
     field: "frame_key",
     type: "string",
-    description: "Durable identity used to keep house id stable: det:<id> | cand:<id> | ms:<lng>,<lat>",
+    description: "Stable footprint identity used across sampling-frame rebuilds.",
   },
   {
     field: "source",
     type: "string",
-    description: "confirmed_detection | ms_buildings | confirmed_candidate",
+    description: "Identifies a confirmed detection, reviewed candidate, or optional reference outline.",
   },
   {
     field: "detection_id",

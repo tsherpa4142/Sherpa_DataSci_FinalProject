@@ -1463,40 +1463,25 @@ def coverage(con: psycopg.Connection) -> dict:
 
 # --- Stats ----------------------------------------------------------------------
 
-# Lazy cache for Microsoft building footprints spatial index (see ``_ms_footprints_tree``),
-# keyed by area slug — an unkeyed cache would let whichever area's request loads
-# it first "win" that tree for every other area's requests for the rest of the
-# process's life (Ann Arbor has no such file at all yet, so it must not be able
-# to inherit ann_arbor's).
-_ms_tree_cache: dict[str, tuple] = {}
+# Cache the optional local reference index separately for each study area.
+_reference_tree_cache: dict[str, tuple] = {}
 
 
-def _ms_footprints_tree():
-    """Load the current area's reference footprints for "new building" statistics.
-
-    Why: Confirmed detections that do not appear in the reference dataset may be
-    genuine new finds worth highlighting on the dashboard.
-    Returns: ``(STRtree, list of metric geometries)`` or ``None`` if this area has
-    no reference file yet (the normal state for an area with no data pipeline
-    run, e.g. Ann Arbor before any Microsoft-footprints ingest).
-    Side effects: Reads ``ms_footprints.geojson`` once per area and caches it;
-    populates cache on first successful load so a later fetch works without restart.
-    Matching rule (same as ``diff.py``): overlap ≥ ``COVER_THRESHOLD`` of detection area,
-    or detection centroid inside a reference polygon → considered already known.
-    """
+def _reference_footprints_tree():
+    """Load the optional local reference file for the current study area."""
     area = areas.current_area()
-    cached = _ms_tree_cache.get(area.slug)
+    cached = _reference_tree_cache.get(area.slug)
     if cached is not None:
         return cached
     for d in (area.reference_dir, area.frontend_data_dir):
-        path = d / "ms_footprints.geojson"
+        path = d / config.REFERENCE_FOOTPRINT_FILENAME
         if path.exists():
             gj = json.loads(path.read_text())
             geoms = [
                 _shp_transform(_to_metric, shape(f["geometry"])) for f in gj["features"]
             ]
             result = (STRtree(geoms), geoms)
-            _ms_tree_cache[area.slug] = result
+            _reference_tree_cache[area.slug] = result
             return result
     return None
 
@@ -1512,7 +1497,7 @@ def _confirmed_signature(con: psycopg.Connection) -> tuple:
 
     The id sum is what makes this safe: confirming one detection while rejecting
     another leaves both the count and the max id unchanged, and the cached
-    "missing from Microsoft" number would silently go stale.
+    count of unmatched footprints would silently go stale.
     """
     row = con.execute(
         "SELECT COUNT(*) n, COALESCE(MAX(id), 0) m, COALESCE(SUM(id), 0) s"
@@ -1521,15 +1506,8 @@ def _confirmed_signature(con: psycopg.Connection) -> tuple:
     return (int(row["n"]), int(row["m"]), int(row["s"]))
 
 
-def _missing_from_ms(con: psycopg.Connection) -> int | None:
-    """Count confirmed detections that look absent from Microsoft's footprint layer.
-
-    Why: Powers the ``candidate_missing`` stat—buildings humans confirmed that may not
-    exist in the public baseline dataset.
-    Returns: Integer count, or ``None`` if Microsoft footprints have not been downloaded.
-    Side effects: Read-only query on ``detection``; uses cached spatial index when
-    available and memoises the count per confirmed-set signature.
-    """
+def _missing_from_reference(con: psycopg.Connection) -> int | None:
+    """Count unmatched confirmed outlines when a reference layer is available."""
     area_slug = areas.current_area().slug
     if con.execute("SELECT EXISTS (SELECT 1 FROM baseline_footprint) AS loaded").fetchone()["loaded"]:
         return con.execute(
@@ -1543,7 +1521,7 @@ def _missing_from_ms(con: psycopg.Connection) -> int | None:
         ).fetchone()["count"]
     if not config.DATABASE_SCHEMA:
         return None
-    found = _ms_footprints_tree()
+    found = _reference_footprints_tree()
     if found is None:
         return None
     signature = _confirmed_signature(con)
@@ -1557,7 +1535,7 @@ def _missing_from_ms(con: psycopg.Connection) -> int | None:
         known = False
         for j in tree.query(g, predicate="intersects"):
             ref = geoms[int(j)]
-            # "Known" if Microsoft polygon covers most of our footprint or contains its center.
+            # A match covers enough of the detection or contains its centroid.
             if g.area > 0 and g.intersection(ref).area / g.area >= config.COVER_THRESHOLD:
                 known = True
                 break
@@ -1573,17 +1551,17 @@ def stats(con: psycopg.Connection, *, light: bool = False) -> dict:
     """Aggregate dashboard numbers for the review workflow.
 
     Why: One call gives the UI totals by status, scan count, city coverage %, and
-    how many confirmed buildings might be missing from Microsoft data.
+    how many confirmed outlines have no match in an optional reference layer.
 
     Inputs: ``light=True`` returns only the cheap status counts and skips both
-    coverage and the Microsoft comparison. The frontend polls stats every few
+    coverage and the reference comparison. The frontend polls stats every few
     seconds while a batch scan runs; those two fields are the expensive ones and
     are not needed for a count badge.
 
     Returns: Dict with keys ``pending``, ``confirmed``, ``rejected``, ``total``,
     ``candidate_missing``, ``pct_scanned``, ``scans``. In light mode
     ``candidate_missing`` and ``pct_scanned`` are ``None``.
-    Side effects: Read-only queries; delegates to ``coverage`` and ``_missing_from_ms``.
+    Side effects: Read-only queries; delegates to ``coverage`` and ``_missing_from_reference``.
     """
     by_status = {s: 0 for s in REVIEW_STATUSES}
     for r in con.execute(
@@ -1605,7 +1583,7 @@ def stats(con: psycopg.Connection, *, light: bool = False) -> dict:
     return {
         **by_status,
         "total": sum(by_status.values()),
-        "candidate_missing": _missing_from_ms(con),
+        "candidate_missing": _missing_from_reference(con),
         "pct_scanned": cov["pct_scanned"],
         "scans": scans,
         # Stated rather than omitted so a client can tell "coverage is current"

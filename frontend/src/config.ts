@@ -26,19 +26,14 @@ export const SATELLITE_ATTRIBUTION =
   'Source: <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a>, Vantor, Earthstar Geographics, and the GIS User Community';
 
 /**
- * Static GeoJSON layer paths (served from `public/data/`).
- * - reference: Microsoft building footprints ("known" buildings)
+ * Optional GeoJSON layers served by the API or loaded from `public/data/`.
  * - strata: optional reference strata
  * - candidates: fallback when `/api/candidates` is offline
  */
 export const LAYERS = {
-  reference: "/api/baseline", // Microsoft footprints ("known")
+  reference: "/api/baseline", // optional reference footprints
   strata: "/api/reference", // optional reference strata
   candidates: "/data/candidates.geojson", // static fallback when the API is offline
-  /** MS footprints with no overlapping confirmed detection (recall holes). */
-  msMiss: "/data/ms_miss.geojson",
-  /** Point layer for the MS-miss paint queue sidebar. */
-  msMissPoints: "/data/ms_miss_points.geojson",
   /** Gap sites where SAM found nothing — paint queue. */
   hardFn: "/data/hard_fn_paint_todo.geojson",
   /** Completed 500 m batch-grid land cells (map overlay). */

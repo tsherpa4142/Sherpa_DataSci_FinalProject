@@ -1,107 +1,87 @@
-"""Download Microsoft US footprints for Michigan and clip to Ann Arbor (Python CLI).
-
-Loads polygons into PostGIS ``baseline_footprint`` for QA layers (gaps / missing).
-Run: ``.venv/bin/python scripts/data/fetch_baseline.py --load``
-"""
+"""Clip a local WGS 84 polygon GeoJSON file for optional reference-layer review."""
 import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
-from zipfile import ZipFile
+import sys
+from tempfile import TemporaryDirectory
 
-import requests
+import geopandas as gpd
 from shapely import make_valid, normalize
-from shapely.geometry import MultiPolygon, mapping, shape
+from shapely.geometry import MultiPolygon, mapping
 from shapely.prepared import prep
 
-import sys
-from pathlib import Path
-
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from load_settings import ROOT
+import load_settings  # noqa: F401  # Load repository settings and Python module paths.
 import city_geometry as geo
 import config
 import db
 
-MAX_DOWNLOAD = 500_000_000
 
-
-def download(path):
-    """Check the archive size before replacing the cached download."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with requests.get(config.MICROSOFT_BASELINE_URL, stream=True, timeout=60) as response:
-        response.raise_for_status()
-        announced = int(response.headers.get("Content-Length") or 0)
-        if announced <= 0 or announced > MAX_DOWNLOAD:
-            raise ValueError("Download size is unknown or exceeds 500 MB. Obtain approval before proceeding.")
-        staged = path.with_suffix(".partial")
-        with staged.open("wb") as output:
-            for block in response.iter_content(1024 * 1024):
-                if output.tell() + len(block) > MAX_DOWNLOAD:
-                    raise ValueError("Microsoft archive exceeded the 500 MB download limit.")
-                output.write(block)
-        if staged.stat().st_size != announced:
-            raise ValueError("Incomplete Microsoft archive.")
-        staged.replace(path)
-
-
-def clip(archive, city):
-    """Stream candidate features and yield unique polygons clipped to the city."""
-    extent = city.bounds
+def clip(path, city):
+    """Yield unique polygon features clipped to the Ann Arbor boundary."""
+    if not path.is_file():
+        raise ValueError("Supply a local GeoJSON file.")
+    footprints = gpd.read_file(path, columns=[])
+    if footprints.crs is None or footprints.crs.to_epsg() != 4326:
+        raise ValueError("Use WGS 84 longitude and latitude coordinates.")
     prepared = prep(city)
     seen = set()
-    with ZipFile(archive) as source, source.open("Michigan.geojson") as stream:
-        for line in stream:
-            text = line.strip().rstrip(b",")
-            if not text.startswith(b'{"type":"Feature",'):
-                continue
-            row = json.loads(text)
-            original = shape(row["geometry"])
-            minx, miny, maxx, maxy = original.bounds
-            if maxx < extent[0] or maxy < extent[1] or minx > extent[2] or miny > extent[3]:
-                continue
-            geom = make_valid(original)
-            if not prepared.intersects(geom):
-                continue
-            parts = geo.polygons(geom.intersection(city))
-            if not parts:
-                continue
-            polygon = normalize(MultiPolygon(parts))
-            identifier = sha256(polygon.wkb).hexdigest()
-            if identifier in seen:
-                continue
-            seen.add(identifier)
-            yield {"type": "Feature", "geometry": mapping(polygon), "properties": {"id": identifier, **row["properties"]}}
+    for original in footprints.geometry:
+        if original is None or original.is_empty:
+            continue
+        geometry = make_valid(original)
+        if not prepared.intersects(geometry):
+            continue
+        parts = geo.polygons(geometry.intersection(city))
+        if not parts:
+            continue
+        polygon = normalize(MultiPolygon(parts))
+        # Normalization keeps the key stable across ring and part ordering.
+        identifier = sha256(polygon.wkb).hexdigest()
+        if identifier in seen:
+            continue
+        seen.add(identifier)
+        yield {"type": "Feature", "geometry": mapping(polygon), "properties": {"id": identifier}}
 
 
-def upload(features):
-    """Insert new reference footprints without duplicating previously loaded IDs."""
+def upload(features, source):
+    """Insert clipped geometries into PostGIS without duplicating existing IDs."""
     with db.connect() as conn, conn.transaction(), conn.cursor() as cur:
         cur.executemany(
             "INSERT INTO baseline_footprint (footprint_id, source, geom) "
             "VALUES (%s, %s, ST_Multi(ST_GeomFromGeoJSON(%s))) ON CONFLICT (footprint_id) DO NOTHING",
-            [(f["properties"]["id"], "Microsoft US Building Footprints v2", json.dumps(f["geometry"])) for f in features],
+            [(f["properties"]["id"], source, json.dumps(f["geometry"])) for f in features],
         )
 
 
 def main():
-    """Prepare the optional reference layer and load it into PostGIS when requested."""
+    """Prepare the supplied reference file and load it into PostGIS when requested."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, default=ROOT / ".runtime" / "michigan-buildings.zip")
-    parser.add_argument("--output", type=Path, default=config.REFERENCE_DIR / "ms_footprints.geojson")
-    parser.add_argument("--load", action="store_true", help="Insert clipped footprints into the dedicated project")
+    parser.add_argument("--input", type=Path, required=True, help="Local WGS 84 polygon GeoJSON")
+    parser.add_argument("--output", type=Path, default=config.REFERENCE_DIR / config.REFERENCE_FOOTPRINT_FILENAME)
+    parser.add_argument("--source", help="Label for the reference layer. Defaults to the input file name.")
+    parser.add_argument("--load", action="store_true", help="Also load the clipped footprints into PostGIS")
     args = parser.parse_args()
-    if not args.archive.is_file():
-        download(args.archive)
-    city = geo.boundary()
-    features = list(clip(args.archive, city))
-    if len(features) < 1000:
-        raise RuntimeError(f"Unexpectedly few Ann Arbor baseline features: {len(features)}.")
+    if args.input.resolve() == args.output.resolve():
+        parser.error("Choose an output path different from the input file.")
+    try:
+        features = list(clip(args.input, geo.boundary()))
+        if not features:
+            raise ValueError("The file contains no polygon area inside Ann Arbor.")
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+
+    source = args.source or args.input.stem
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps({"type": "FeatureCollection", "features": features}, separators=(",", ":")))
-    if args.load:
-        upload(features)
-    print(f"Prepared {len(features):,} clipped Microsoft footprints" + (" and loaded them into PostGIS." if args.load else "."))
+    with TemporaryDirectory(dir=args.output.parent) as staging:
+        staged = Path(staging) / args.output.name
+        staged.write_text(json.dumps({"type": "FeatureCollection", "features": features}) + "\n")
+        if args.load:
+            upload(features, source)
+        staged.replace(args.output)
+    suffix = " and loaded them into PostGIS." if args.load else "."
+    print(f"Prepared {len(features):,} clipped reference footprints{suffix}")
 
 
 if __name__ == "__main__":

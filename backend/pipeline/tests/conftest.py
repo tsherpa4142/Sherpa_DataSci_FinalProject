@@ -152,11 +152,8 @@ def tmp_db(tmp_path, monkeypatch):
 
     monkeypatch.setattr(config, "DATABASE_SCHEMA", TEST_SCHEMA)
     monkeypatch.setattr(config, "REFERENCE_DIR", ref)
-    # areas.AREAS["ann_arbor"] captures config.REFERENCE_DIR / CITY_BOUNDARY_PATH
-    # once, at import time (it's a frozen dataclass) — monkeypatching config
-    # above does not retroactively change it. Tests that exercise the live
-    # areas.current_area().reference_dir / .boundary_path path (coverage,
-    # Microsoft-footprints lookup) need the registry entry itself swapped too.
+    # The frozen area registry resolves paths at import time. Point it at
+    # the same temporary boundary and optional reference files as config.
     monkeypatch.setitem(
         areas.AREAS,
         "ann_arbor",

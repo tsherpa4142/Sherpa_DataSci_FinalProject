@@ -291,8 +291,6 @@ interface Props {
   showCandidates: boolean;
   /** Toggle unscanned / remaining coverage overlay. */
   showCoverageRemaining?: boolean;
-  /** Toggle MS footprints that lack a confirmed overlap. */
-  showMsMiss?: boolean;
   /** Toggle completed 500 m grid cells. */
   showGridDone?: boolean;
   /** Toggle amber overlay of land cells with ≥1 confirmed buildings (scan targets). */
@@ -308,8 +306,6 @@ interface Props {
   candidates: FeatureCollection | null;
   /** City area not yet covered by scans. */
   coverageRemaining?: FeatureCollection | null;
-  /** MS footprints with no confirmed detection overlap. */
-  msMiss?: FeatureCollection | null;
   /** Toggle Grid Review Mode land-section overlay. */
   showGridReview?: boolean;
   /** Land-grid FeatureCollection with status pending|complete. */
@@ -456,7 +452,6 @@ const HIDDEN_STYLE: PathOptions = {
 function FootprintMap({
   showCandidates,
   showCoverageRemaining = false,
-  showMsMiss = false,
   showGridDone = false,
   showGridWithBuildings = false,
   showGridReview = false,
@@ -466,7 +461,6 @@ function FootprintMap({
   showConfirmed,
   candidates,
   coverageRemaining = null,
-  msMiss = null,
   gridDone = null,
   splitPoints = [],
   cityBoundary = null,
@@ -796,19 +790,6 @@ function FootprintMap({
         />
       )}
 
-      {showMsMiss && msMiss && msMiss.features.length > 0 && (
-        <GeoJSON
-          key={`ms-miss-${msMiss.features.length}`}
-          data={msMiss}
-          style={{
-            color: "#fb7185",
-            weight: 1.5,
-            fillColor: "#fb7185",
-            fillOpacity: 0.35,
-          }}
-        />
-      )}
-
       {splitPoints.map((point, i) => <CircleMarker key={i} center={point} radius={4} interactive={false} />)}
       {splitPoints.length === 2 && <Polyline positions={splitPoints} interactive={false} pathOptions={{ color: "#ff6b4a", weight: 3 }} />}
       {cityGrid && cityGrid.features.length > 0 && (
@@ -969,7 +950,7 @@ function FootprintMap({
         />
       )}
 
-      {/* Paint preview must sit above MS footprints / households or it looks "missing". */}
+      {/* Keep the paint preview above the other polygon layers. */}
       {/* Preview canvases cover the whole map even after their last path is
           removed. Keep this visual-only pane from intercepting building clicks. */}
       <Pane name="paint-preview" style={{ zIndex: 650, pointerEvents: "none" }}>

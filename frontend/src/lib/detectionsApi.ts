@@ -19,12 +19,12 @@ export interface DetectionStats {
   confirmed: number;
   rejected: number;
   total: number;
-  /** Confirmed buildings not in Microsoft footprints; null until MS data is fetched. */
+  /** Confirmed outlines without a reference match. Null when the reference layer is unavailable. */
   candidate_missing: number | null;
   /** Null in light responses — the server skipped the coverage union. */
   pct_scanned: number | null;
   scans: number;
-  /** True when the server skipped coverage and the Microsoft comparison. */
+  /** True when the server skipped coverage and the optional reference comparison. */
   light?: boolean;
 }
 
@@ -449,7 +449,7 @@ export async function fetchDetectionStats(opts?: {
   light?: boolean;
   signal?: AbortSignal;
 }): Promise<DetectionStats | null> {
-  // Light responses skip the coverage union and the Microsoft comparison, which
+  // Light responses skip the coverage union and the optional reference comparison, which
   // each walk every stored geometry. Use them for anything on a timer.
   const query = opts?.light ? "?light=1" : "";
   try {
@@ -466,7 +466,7 @@ export async function fetchDetectionStats(opts?: {
 /**
  * Fold a stats response into what the UI already shows.
  *
- * Light responses omit coverage and the Microsoft comparison. Overwriting the
+ * Light responses omit coverage and the optional reference comparison. Overwriting the
  * displayed numbers with their nulls would make those readouts flicker to "—"
  * on every poll, so keep the last known values until a full response arrives.
  */

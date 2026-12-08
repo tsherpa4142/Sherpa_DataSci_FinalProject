@@ -1807,13 +1807,9 @@ def coverage_remaining() -> dict:
 
 @app.get("/api/detection-stats")
 def detection_stats(light: bool = False) -> dict:
-    """Live counts for the persisted scan loop: pending / confirmed / rejected,
-    confirmed-not-in-Microsoft ("candidate missing", null until MS footprints are
-    fetched), and % scanned.
+    """Return status counts, scan coverage and optional reference-layer matches.
 
-    `light=1` returns only the status counts. Coverage and the Microsoft
-    comparison each walk every geometry, so the frontend's few-second poll uses
-    the light form and asks for the full numbers only when it needs to show them.
+    Light requests skip the geometry work while a batch scan is running.
     """
     con = scan_store.connect()
     try:
@@ -2237,7 +2233,7 @@ def households_csv() -> Response:
     )
 
 
-# --- Accuracy queue status (Hard FN / MS-miss paint progress) ----------------
+# --- Offline review queue status ----------------
 
 def _status_path(name: str) -> Path:
     """Locate the saved offline QA queue-status file under the export directory."""
@@ -2285,13 +2281,13 @@ def hard_fn_status_post(body: StatusBody) -> dict:
 
 @app.get("/api/ms-miss-status")
 def ms_miss_status_get() -> dict:
-    """Persisted MS-miss paint queue decisions."""
+    """Return saved decisions for the legacy reference-gap queue."""
     return {"status": _read_status("ms_miss_status.json")}
 
 
 @app.post("/api/ms-miss-status", dependencies=PROTECTED)
 def ms_miss_status_post(body: StatusBody) -> dict:
-    """Save progress marks for Microsoft footprints still missing a confirmed match."""
+    """Save progress marks for the legacy reference-gap queue."""
     merged = _write_status("ms_miss_status.json", body.status)
     return {"ok": True, "count": len(merged), "status": merged}
 

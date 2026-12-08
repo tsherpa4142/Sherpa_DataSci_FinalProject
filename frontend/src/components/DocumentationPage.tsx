@@ -9,15 +9,13 @@ export default function DocumentationPage({ onClose }: { onClose: () => void }) 
       </button>
       <h1>Ann Arbor building footprints</h1>
       <p>
-        The city scan traced roof outlines from aerial imagery. The project report compares
-        those outlines with Microsoft’s building footprints and shows where the two inventories
-        disagree most often.
+        The city scan traced roof outlines from aerial imagery. The project report shows completed
+        grid cells, scan progress, and the size distribution of the retained outlines.
       </p>
       <p><a href={reportUrl}>Read the project report (PDF)</a></p>
       <h2>Review an outline</h2>
       <p>
-        Open Layers to compare the project and Microsoft outlines. Select a footprint to inspect
-        it against the imagery. In Review, keep or reject a pending outline. Under Edit footprints,
+        Select a footprint on the map to inspect it against the imagery. In Review, keep or reject a pending outline. Under Edit footprints,
         merge pieces of one roof or split an outline that covers two buildings.
       </p>
       <h2>Read the export</h2>

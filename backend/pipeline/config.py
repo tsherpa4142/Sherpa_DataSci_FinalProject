@@ -21,12 +21,12 @@ METRIC_CRS = f"EPSG:{METRIC_SRID}"
 WGS84 = "EPSG:4326"
 CENSUS_GEOID = "2603000"
 CENSUS_BOUNDARY_URL = "https://www2.census.gov/geo/tiger/TIGER2025/PLACE/tl_2025_26_place.zip"
-MICROSOFT_BASELINE_URL = "https://minedbuildings.z5.web.core.windows.net/legacy/usbuildings-v2/Michigan.geojson.zip"
 
 PIPELINE_DIR = Path(__file__).resolve().parent
 REPO_DIR = PIPELINE_DIR.parent.parent
 DATA_DIR = PIPELINE_DIR / "data"
 REFERENCE_DIR = DATA_DIR / "reference"
+REFERENCE_FOOTPRINT_FILENAME = "reference_footprints.geojson"
 STRATA_DIR = DATA_DIR / "reference-strata"
 CANDIDATES_DIR = DATA_DIR / "candidates"
 TILES_DIR = DATA_DIR / "tiles"
